@@ -3,499 +3,343 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#160d27">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170d25">
 <title>XI Casino — The Sutton Club</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Righteous&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#130b20;
-  --panel:#21142f;
-  --panel2:#2c1b3c;
-  --gold:#e9c77c;
-  --gold2:#f6e4b2;
-  --text:#fff9ef;
-  --muted:#b9a9c6;
-  --purple:#8e55d6;
-  --pink:#e45b91;
-  --green:#45bd91;
-  --blue:#559ce9;
-  --red:#df5267;
-  --line:rgba(255,255,255,.10);
+:root{
+ --bg:#170e25;--panel:#251634;--gold:#f4cb62;--text:#fff9ed;
+ --muted:#c2b4ca;--red:#ff3658;--blue:#26b9ff;--green:#20d69a;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  color:var(--text);
-  background:
-    radial-gradient(ellipse at 12% 0%,rgba(127,64,173,.35),transparent 35%),
-    radial-gradient(ellipse at 90% 18%,rgba(190,77,111,.18),transparent 30%),
-    linear-gradient(145deg,#130b20,#1a1028 55%,#100a1a);
-  font-family:"DM Sans",sans-serif;
-}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#48205c 0%,#21132f 42%,#120b1d 100%);color:var(--text);font-family:"DM Sans",sans-serif;min-height:100vh}
 button,input{font:inherit}
 button{cursor:pointer}
-.shell{max-width:1250px;margin:auto;padding:24px}
-header{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:18px;padding:12px 0 25px;border-bottom:1px solid var(--line);
-}
-.brand{display:flex;align-items:center;gap:13px}
-.brand-mark{
-  width:52px;height:52px;border-radius:16px;
-  display:grid;place-items:center;
-  color:#24142c;font-family:"Cormorant Garamond",serif;
-  font-size:30px;font-weight:700;
-  background:linear-gradient(145deg,#fff0bf,#c99a4c);
-  box-shadow:0 5px 24px #d9a95735;
-}
-.brand-name{font-family:"Playfair Display",serif;font-size:23px;letter-spacing:1.5px}
-.brand-sub{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:17px;letter-spacing:2px}
-.balance{
-  display:flex;align-items:center;gap:12px;padding:10px 16px;
-  border:1px solid #d7b56b66;border-radius:14px;
-  background:linear-gradient(135deg,#382644,#25172f);
-}
-.coin{
-  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(145deg,#fff0ad,#c28b35);color:#3b2813;
-  font-weight:900;border:2px solid #ffe7a5;
-}
-.balance small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}
-.balance strong{font-size:18px;color:var(--gold2)}
-.hero{
-  padding:42px 0 30px;text-align:center;
-}
-.eyebrow{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:4px}
-.hero h1{
-  margin:10px 0 0;font-family:"Playfair Display",serif;
-  font-size:clamp(38px,7vw,68px);font-weight:600;line-height:1.05;
-  background:linear-gradient(90deg,#fff4d2,#e8bd6a,#fff0c7);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero-script{
-  margin:5px 0 12px;font-family:"Cormorant Garamond",serif;
-  font-size:clamp(24px,4vw,36px);font-style:italic;color:#e7b9df;
-}
+.shell{max-width:1250px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff20;padding:8px 0 22px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:49px;height:49px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(140deg,#fff0a9,#d49a35);color:#28162e;font:800 27px Georgia;box-shadow:0 0 25px #f4cb6255}
+.brand-name{font:800 22px "Playfair Display",serif;letter-spacing:1px}
+.brand-sub{font:italic 17px Georgia;color:var(--gold);letter-spacing:1px}
+.balance{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #f4cb6266;border-radius:13px;background:#ffffff0b}
+.coin{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#fff0a9,#c58b29);color:#3b2411;font-weight:900;font-size:11px}
+.balance small{display:block;font-size:9px;color:var(--muted);letter-spacing:1.5px}
+.balance strong{color:#ffe5a1;font-size:18px}
+.hero{text-align:center;padding:38px 0 28px}
+.eyebrow{font-size:10px;font-weight:900;letter-spacing:4px;color:var(--gold)}
+.hero h1{font:800 clamp(42px,8vw,72px) "Playfair Display",serif;margin:9px 0 0;background:linear-gradient(90deg,#fff3c9,#f2bf51,#fff2c7);background-clip:text;color:transparent}
+.hero-script{font:italic clamp(25px,4vw,37px) Georgia;color:#f3c5e8;margin:2px 0 10px}
 .hero p{color:var(--muted);font-size:13px;margin:0}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 15px}
-.section-head h2{font-family:"Playfair Display",serif;font-size:25px;margin:0}
-.section-head span{font-size:11px;color:var(--muted)}
-.games{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;
-}
-.game-card{
-  position:relative;overflow:hidden;min-height:190px;padding:17px;
-  border:1px solid var(--line);border-radius:20px;
-  background:linear-gradient(145deg,var(--card1),var(--card2));
-  box-shadow:0 10px 25px #0002;transition:.2s;
-}
-.game-card:hover{transform:translateY(-4px);border-color:#f0d18b99;box-shadow:0 15px 30px #0004}
-.game-card:before{
-  content:"";position:absolute;width:150px;height:150px;border-radius:50%;
-  background:#ffffff12;right:-55px;top:-60px;
-}
-.game-card h3{position:relative;margin:13px 0 4px;font-size:17px}
-.game-card p{position:relative;color:#ffffffb5;font-size:11px;margin:0 0 13px}
-.game-art{height:72px;display:flex;align-items:center;justify-content:center;position:relative}
-.game-art svg{width:88px;height:72px;overflow:visible;filter:drop-shadow(0 7px 8px #0005)}
-.game-card button,.primary{
-  position:relative;border:0;border-radius:10px;padding:9px 14px;
-  background:linear-gradient(135deg,#f3d995,#c99b50);
-  color:#28192a;font-size:11px;font-weight:800;letter-spacing:.5px;
-}
-.game-card button:hover,.primary:hover{filter:brightness(1.1)}
-.c-slots{--card1:#64264c;--card2:#321a43}
-.c-roulette{--card1:#174d45;--card2:#172e39}
-.c-blackjack{--card1:#254a62;--card2:#192b46}
-.c-poker{--card1:#663a27;--card2:#352035}
-.c-baccarat{--card1:#493078;--card2:#292044}
-.c-video{--card1:#753d60;--card2:#39203e}
-.c-craps{--card1:#235b58;--card2:#19363e}
-.c-wheel{--card1:#694b20;--card2:#38283a}
-.game-area{
-  display:none;margin-top:28px;padding:24px;
-  border:1px solid #d8b66a55;border-radius:22px;
-  background:linear-gradient(145deg,#2b1b3b,#1d132a);
-  box-shadow:0 18px 50px #0004;
-}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 14px}
+.section-head h2{font:700 25px "Playfair Display",serif;margin:0}
+.section-head span{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.game-card{position:relative;overflow:hidden;border-radius:19px;padding:15px;min-height:192px;border:1px solid #ffffff22;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 9px 22px #0004;transition:transform .2s,border-color .2s}
+.game-card:hover{transform:translateY(-4px);border-color:#fff3a0}
+.game-card:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:#ffffff13;right:-65px;top:-70px}
+.game-card h3{position:relative;margin:10px 0 4px;font-size:17px}
+.game-card p{position:relative;color:#ffffffc9;font-size:11px;margin:0 0 12px}
+.game-card button,.primary{position:relative;border:0;border-radius:9px;padding:10px 14px;background:linear-gradient(135deg,#fff0a9,#e2aa42);color:#29152c;font-weight:900;font-size:10px;letter-spacing:.6px}
+.game-card button:hover,.primary:hover{filter:brightness(1.12)}
+.art{height:75px;display:flex;align-items:center;justify-content:center;position:relative}
+.art svg{width:100px;height:75px;filter:drop-shadow(0 5px 7px #0005)}
+.c-slots{--c1:#f52649;--c2:#a20d4c}
+.c-roulette{--c1:#168c65;--c2:#10443f}
+.c-blackjack{--c1:#147ca7;--c2:#153c68}
+.c-poker{--c1:#ad5825;--c2:#562c36}
+.c-baccarat{--c1:#8050c8;--c2:#39215d}
+.c-video{--c1:#d13e82;--c2:#6b245b}
+.c-craps{--c1:#188b84;--c2:#174c55}
+.c-wheel{--c1:#d58b21;--c2:#713b31}
+.game-area{display:none;margin-top:25px;padding:20px;border-radius:21px;border:1px solid #e9c46b66;background:linear-gradient(145deg,#2c1a3b,#1b1128);box-shadow:0 18px 45px #0005}
 .game-area.active{display:block}
-.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.game-top h2{font-family:"Playfair Display",serif;font-size:28px;margin:0}
-.back{
-  border:1px solid var(--line);background:#ffffff0a;color:var(--text);
-  border-radius:10px;padding:9px 13px;font-size:11px;
-}
-.game-desc{font-size:12px;color:var(--muted);margin:7px 0 20px}
-.table{
-  min-height:180px;border:1px solid #ffffff18;border-radius:17px;
-  background:radial-gradient(ellipse at center,#235b4c,#12362f 70%);
-  padding:22px;display:flex;align-items:center;justify-content:center;
-  flex-wrap:wrap;gap:12px;margin:16px 0;
-}
-.controls{
-  display:flex;align-items:end;gap:12px;flex-wrap:wrap;
-}
-.field label{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-bottom:6px}
-.field input{
-  width:120px;padding:11px 12px;border-radius:10px;
-  border:1px solid var(--line);background:#120c1c;color:white;outline:none;
-}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.game-top h2{font:700 27px "Playfair Display",serif;margin:0}
+.back{border:1px solid #ffffff30;background:#ffffff0b;color:white;padding:9px 12px;border-radius:9px;font-size:10px}
+.game-desc{color:var(--muted);font-size:12px;margin:7px 0 17px}
+.table{min-height:185px;border:1px solid #ffffff1c;border-radius:16px;background:radial-gradient(ellipse at center,#235b4c,#12362f 75%);padding:20px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:15px 0;overflow:hidden}
+.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.field label{display:block;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:6px}
+.field input{width:120px;padding:10px;border:1px solid #ffffff25;border-radius:9px;background:#140c20;color:white;outline:none}
 .field input:focus{border-color:var(--gold)}
-.result{
-  margin-top:15px;min-height:40px;padding:12px 14px;border-radius:10px;
-  background:#ffffff09;color:var(--gold2);font-size:13px;text-align:center;
-}
-.reels{display:flex;gap:12px;justify-content:center;align-items:center}
-.reel{
-  width:92px;height:112px;border-radius:15px;display:grid;place-items:center;
-  background:linear-gradient(145deg,#fff8e8,#d7c3a0);
-  border:4px solid #d6aa59;box-shadow:inset 0 0 15px #8b672d55,0 8px 18px #0004;
-  overflow:hidden;
-}
-.reel-symbol{font-size:43px;color:#a52d47;font-family:serif;font-weight:bold}
-.reel-symbol.seven{color:#c38b25;text-shadow:0 2px #fff}
-.reel.spinning .reel-symbol{animation:reelMove .12s linear infinite}
-@keyframes reelMove{0%{transform:translateY(-12px);opacity:.5}100%{transform:translateY(12px);opacity:1}}
-.playing-card{
-  width:67px;height:96px;border-radius:9px;background:#fffaf0;color:#21182a;
-  box-shadow:0 5px 12px #0005;display:flex;flex-direction:column;
-  justify-content:space-between;padding:7px;font-family:Georgia,serif;
-  border:1px solid #d9d1c4;
-}
+.result{margin-top:14px;padding:12px;border-radius:10px;background:#ffffff0b;text-align:center;color:#ffe3a0;font-size:13px;min-height:42px}
+.notice{text-align:center;color:#aa9bb4;font-size:10px;line-height:1.6;margin-top:13px}
+
+/* PUB FRUIT MACHINE */
+.slot-table{background:radial-gradient(ellipse at center,#5b133b,#230d2d 75%);padding:18px 10px}
+.fruit-machine{width:min(100%,530px);padding:15px;border:5px solid #ffd34d;border-radius:23px;background:linear-gradient(145deg,#ffeb5a,#f58b18 28%,#d91d3c 72%,#8a124e);box-shadow:0 0 0 4px #9d401b,0 0 30px #ffbf2d77,inset 0 0 16px #fff8a0;position:relative}
+.machine-top{text-align:center;font:900 clamp(24px,6vw,38px) Righteous,cursive;color:#fff;text-shadow:3px 4px #9d1642,0 0 13px #fff;letter-spacing:2px;margin:0 0 10px}
+.machine-top span{color:#fff35a}
+.machine-lights{display:flex;justify-content:center;gap:7px;margin-bottom:12px}
+.machine-lights i{width:10px;height:10px;border-radius:50%;background:#fff46b;box-shadow:0 0 10px #fff;animation:bulb .8s infinite alternate}
+.machine-lights i:nth-child(2n){animation-delay:.4s;background:#4df9ff}
+.machine-lights i:nth-child(3n){animation-delay:.2s;background:#ff4b8a}
+@keyframes bulb{to{opacity:.25;transform:scale(.75)}}
+.reel-window{display:flex;gap:7px;padding:10px;background:linear-gradient(#2a1630,#100b1c);border:4px solid #ffe06b;border-radius:14px;box-shadow:inset 0 0 18px #000}
+.reel{flex:1;min-width:0;height:115px;background:linear-gradient(90deg,#e5d7bd,#fff9e8,#d5c5a7);border-radius:8px;border:3px solid #fff0c0;display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 12px #8d613a}
+.reel-symbol{font:900 54px Georgia;color:#d42143;text-shadow:0 2px #fff}
+.reel-symbol.seven{color:#e2a000;text-shadow:0 2px #fff,0 0 12px #ffce39}
+.reel.spinning .reel-symbol{animation:reelBlur .09s linear infinite}
+@keyframes reelBlur{0%{transform:translateY(-22px);filter:blur(2px)}100%{transform:translateY(22px);filter:blur(2px)}}
+.machine-payline{text-align:center;color:#fff6bd;font-size:10px;font-weight:900;letter-spacing:1.5px;margin:9px 0}
+.machine-lamps{display:flex;justify-content:space-around;color:#fff3a4;font:900 10px Righteous,cursive;margin:7px 0}
+.machine-lamps span{padding:5px 8px;border-radius:6px;background:#8d1643;border:1px solid #ffdb63}
+.machine-lever{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}
+.machine-lever button{border:3px solid #fff4a4;border-radius:50px;padding:12px 23px;background:linear-gradient(#fff05b,#ff9d18);color:#7a1234;font:900 15px Righteous,cursive;box-shadow:0 4px #9d341b,0 0 15px #ffe85c;cursor:pointer}
+.machine-lever button:active{transform:translateY(3px);box-shadow:0 1px #9d341b}
+.slot-result{font:900 15px Righteous,cursive;color:#fff6a0;text-align:center;min-height:23px;margin-top:11px;text-shadow:0 2px #84143b}
+.slot-result.win{animation:winPulse .6s ease-in-out 3}
+@keyframes winPulse{50%{transform:scale(1.12);color:white;text-shadow:0 0 15px #fff,0 0 25px #ffe33d}}
+
+/* ROULETTE WHEEL */
+.roulette-table{background:radial-gradient(ellipse at center,#17644a,#07392f 75%)}
+.roulette-stage{width:100%;display:flex;align-items:center;justify-content:center;gap:25px;flex-wrap:wrap}
+.wheel-wrap{position:relative;width:min(72vw,310px);aspect-ratio:1}
+.roulette-wheel{position:absolute;inset:0;border:9px solid #d9ad55;border-radius:50%;background:conic-gradient(from 0deg,#c52b36 0deg 9.73deg,#171717 9.73deg 19.46deg,#c52b36 19.46deg 29.19deg,#171717 29.19deg 38.92deg,#c52b36 38.92deg 48.65deg,#171717 48.65deg 58.38deg,#c52b36 58.38deg 68.11deg,#171717 68.11deg 77.84deg,#c52b36 77.84deg 87.57deg,#171717 87.57deg 97.3deg,#c52b36 97.3deg 107.03deg,#171717 107.03deg 116.76deg,#c52b36 116.76deg 126.49deg,#171717 126.49deg 136.22deg,#c52b36 136.22deg 145.95deg,#171717 145.95deg 155.68deg,#c52b36 155.68deg 165.41deg,#171717 165.41deg 175.14deg,#c52b36 175.14deg 184.87deg,#171717 184.87deg 194.6deg,#c52b36 194.6deg 204.33deg,#171717 204.33deg 214.06deg,#c52b36 214.06deg 223.79deg,#171717 223.79deg 233.52deg,#c52b36 233.52deg 243.25deg,#171717 243.25deg 252.98deg,#c52b36 252.98deg 262.71deg,#171717 262.71deg 272.44deg,#c52b36 272.44deg 282.17deg,#171717 282.17deg 291.9deg,#c52b36 291.9deg 301.63deg,#171717 301.63deg 311.36deg,#c52b36 311.36deg 321.09deg,#171717 321.09deg 330.82deg,#c52b36 330.82deg 340.55deg,#171717 340.55deg 350.28deg,#16864d 350.28deg 360deg);box-shadow:0 0 0 5px #6b471e,0 10px 25px #0008;transition:transform 5s cubic-bezier(.12,.65,.13,1)}
+.wheel-labels{position:absolute;inset:0;border-radius:50%;pointer-events:none;transition:transform 5s cubic-bezier(.12,.65,.13,1)}
+.wheel-label{position:absolute;left:50%;top:50%;height:46%;transform-origin:50% 0;color:white;font:bold 10px Georgia;text-shadow:0 1px #000}
+.wheel-hub{position:absolute;width:25%;height:25%;left:37.5%;top:37.5%;border-radius:50%;border:5px solid #f2d17a;background:radial-gradient(circle,#f8e9b0,#9e702e);box-shadow:0 0 15px #0008;display:grid;place-items:center;color:#382318;font:900 22px Georgia}
+.wheel-pointer{position:absolute;z-index:5;left:50%;top:-8px;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:29px solid #fff0a0;filter:drop-shadow(0 2px 3px #000)}
+.ball-track{position:absolute;inset:7%;border-radius:50%;pointer-events:none;transition:transform 5s cubic-bezier(.12,.65,.13,1)}
+.ball{position:absolute;top:-5px;left:50%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 25%,white,#c9c9c9 60%,#666);box-shadow:0 2px 5px #0009;transform:translateX(-50%)}
+.wheel-spinning .ball-track{animation:ballOrbit 1s linear infinite}
+@keyframes ballOrbit{to{transform:rotate(360deg)}}
+.roulette-readout{min-width:120px;text-align:center}
+.roulette-readout strong{display:block;font:900 46px Georgia;color:#ffe18a}
+.roulette-readout span{font-size:11px;color:#e9e3ca;letter-spacing:2px}
+.roulette-readout small{display:block;margin-top:9px;color:#c3d8c8;font-size:10px}
+.choice-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.choice-buttons button{border:2px solid #ffffff66;border-radius:9px;padding:10px 16px;color:white;font-weight:900}
+.choice-buttons .red{background:#c92e42}.choice-buttons .black{background:#171717}.choice-buttons .green{background:#16864d}
+.playing-card{width:64px;height:92px;border-radius:8px;background:#fffaf0;color:#21182a;box-shadow:0 5px 12px #0005;display:flex;flex-direction:column;justify-content:space-between;padding:6px;font: bold 17px Georgia;border:1px solid #d9d1c4}
 .playing-card.red{color:#c63850}
-.card-rank{font-size:19px;font-weight:bold;line-height:1}
-.card-suit{font-size:27px;text-align:center}
-.card-bottom{align-self:flex-end;transform:rotate(180deg);font-size:15px}
-.card-back{
-  background:repeating-linear-gradient(45deg,#55317c,#55317c 5px,#6c4395 5px,#6c4395 10px);
-  border:3px solid #e5c982;
-}
-.dice{font-size:48px;letter-spacing:8px;filter:drop-shadow(0 5px 4px #0005)}
-.wheel{
-  width:190px;height:190px;border-radius:50%;border:9px solid #e9c77c;
-  background:conic-gradient(#c83c52 0 45deg,#f4d68b 45deg 90deg,#337e68 90deg 135deg,#7047a3 135deg 180deg,#c83c52 180deg 225deg,#f4d68b 225deg 270deg,#337e68 270deg 315deg,#7047a3 315deg);
-  box-shadow:0 8px 25px #0006;display:grid;place-items:center;
-  transition:transform 3s cubic-bezier(.15,.75,.2,1);
-}
-.wheel:after{content:"XI";width:48px;height:48px;border-radius:50%;background:#f3d995;color:#3a2631;display:grid;place-items:center;font-family:serif;font-weight:bold}
-footer{padding:30px 0 18px;text-align:center;color:#9e8da9;font-size:10px;letter-spacing:1px}
-.notice{margin-top:15px;color:#a998b6;font-size:10px;text-align:center;line-height:1.6}
+.card-suit{font-size:26px;text-align:center}
+.card-bottom{align-self:flex-end;transform:rotate(180deg)}
+.dice{font-size:48px;letter-spacing:8px}
+.wheel-prize{width:170px;height:170px;border-radius:50%;border:8px solid #e9c77c;background:conic-gradient(#e33e58 0 45deg,#f4d68b 45deg 90deg,#337e68 90deg 135deg,#7047a3 135deg 180deg,#e33e58 180deg 225deg,#f4d68b 225deg 270deg,#337e68 270deg 315deg,#7047a3 315deg);display:grid;place-items:center;transition:transform 3s cubic-bezier(.15,.75,.2,1)}
+.wheel-prize:after{content:"XI";width:46px;height:46px;border-radius:50%;background:#f3d995;color:#3a2631;display:grid;place-items:center;font:bold 19px Georgia}
+footer{border-top:1px solid #ffffff1a;margin-top:30px;padding:22px 0 15px;text-align:center;color:#e9c77c;font-size:11px;letter-spacing:1px}
 @media(max-width:850px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){
-  .shell{padding:15px}.brand-name{font-size:18px}.brand-sub{font-size:14px}
-  .brand-mark{width:43px;height:43px}.balance{padding:8px 10px}
-  .balance strong{font-size:15px}.hero{padding:34px 0 22px}
-  .game-card{min-height:180px;padding:13px}.game-area{padding:15px}
-  .reel{width:78px;height:100px}.reel-symbol{font-size:36px}
-}
+@media(max-width:480px){.shell{padding:14px}.brand-name{font-size:18px}.brand-sub{font-size:14px}.brand-mark{width:43px;height:43px}.balance{padding:8px}.balance strong{font-size:15px}.game-area{padding:13px}.reel{height:94px}.reel-symbol{font-size:43px}.machine-lever button{padding:10px 18px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header>
-  <div class="brand">
-    <div class="brand-mark">XI</div>
-    <div>
-      <div class="brand-name">XI CASINO</div>
-      <div class="brand-sub">The Sutton Club</div>
-    </div>
-  </div>
-  <div class="balance">
-    <div class="coin">XI</div>
-    <div><small>YOUR CHIPS</small><strong id="balance">1,000</strong></div>
-  </div>
+ <div class="brand"><div class="brand-mark">XI</div><div><div class="brand-name">XI CASINO</div><div class="brand-sub">The Sutton Club</div></div></div>
+ <div class="balance"><div class="coin">XI</div><div><small>YOUR VIRTUAL CHIPS</small><strong id="balance">1,000</strong></div></div>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">WELCOME TO</div>
-  <h1>XI CASINO</h1>
-  <div class="hero-script">The Sutton Club</div>
-  <p>Your private club for classic casino-style games.</p>
+ <div class="eyebrow">WELCOME TO</div><h1>XI CASINO</h1>
+ <div class="hero-script">The Sutton Club</div>
+ <p>Eight classic games. One club.</p>
 </section>
 
-<div class="section-head">
-  <h2>The Games</h2><span>CHOOSE YOUR TABLE</span>
-</div>
-
-<main class="games" id="games">
-  <article class="game-card c-slots">
-    <div class="game-art"><svg viewBox="0 0 100 80"><rect x="13" y="5" width="74" height="69" rx="12" fill="#d9a94f" stroke="#ffe5a0" stroke-width="3"/><rect x="21" y="15" width="58" height="43" rx="5" fill="#2a1636"/><path d="M40 15v43M60 15v43" stroke="#d9a94f" stroke-width="2"/><text x="30" y="45" font-size="25" fill="#fff">7</text><text x="49" y="45" font-size="25" fill="#e9c77c">7</text><text x="67" y="45" font-size="25" fill="#fff">7</text><circle cx="50" cy="66" r="3" fill="#fff0b5"/></svg></div>
-    <h3>Lucky Sevens</h3><p>Spin the reels and see what lands.</p><button onclick="openGame('slots')">PLAY SLOTS</button>
-  </article>
-  <article class="game-card c-roulette">
-    <div class="game-art"><svg viewBox="0 0 100 80"><circle cx="50" cy="40" r="34" fill="#d5ad60"/><circle cx="50" cy="40" r="29" fill="#174a3b" stroke="#f8e3a5" stroke-width="2"/><circle cx="50" cy="40" r="23" fill="none" stroke="#e8c77c" stroke-width="9" stroke-dasharray="8 3"/><circle cx="50" cy="40" r="13" fill="#b58b45"/><circle cx="50" cy="40" r="5" fill="#f8e7bb"/><path d="M50 10v12" stroke="#fff1bd" stroke-width="3"/></svg></div>
-    <h3>Roulette</h3><p>Pick a colour or number.</p><button onclick="openGame('roulette')">PLAY ROULETTE</button>
-  </article>
-  <article class="game-card c-blackjack">
-    <div class="game-art"><svg viewBox="0 0 100 80"><g transform="rotate(-12 40 40)"><rect x="22" y="8" width="43" height="62" rx="5" fill="#fff8ed"/><text x="29" y="30" font-size="15" fill="#c53b54">A</text><text x="34" y="54" font-size="23" fill="#c53b54">♥</text></g><g transform="rotate(12 60 40)"><rect x="39" y="8" width="43" height="62" rx="5" fill="#fff8ed"/><text x="47" y="30" font-size="15" fill="#222">K</text><text x="51" y="54" font-size="23" fill="#222">♠</text></g></svg></div>
-    <h3>Blackjack</h3><p>Try to get closer to 21.</p><button onclick="openGame('blackjack')">PLAY BLACKJACK</button>
-  </article>
-  <article class="game-card c-poker">
-    <div class="game-art"><svg viewBox="0 0 100 80"><g transform="rotate(-10 35 40)"><rect x="15" y="8" width="43" height="62" rx="5" fill="#fff8ed"/><text x="23" y="29" font-size="14" fill="#c53b54">Q</text><text x="28" y="54" font-size="23" fill="#c53b54">♦</text></g><g transform="rotate(10 65 40)"><rect x="43" y="8" width="43" height="62" rx="5" fill="#fff8ed"/><text x="51" y="29" font-size="14" fill="#222">A</text><text x="56" y="54" font-size="23" fill="#222">♠</text></g></svg></div>
-    <h3>Poker</h3><p>Five-card poker demonstration.</p><button onclick="openGame('poker')">PLAY POKER</button>
-  </article>
-  <article class="game-card c-baccarat">
-    <div class="game-art"><svg viewBox="0 0 100 80"><rect x="12" y="12" width="76" height="55" rx="9" fill="#d6b36a"/><rect x="17" y="17" width="66" height="45" rx="6" fill="#382354"/><text x="50" y="48" font-family="Georgia" font-size="28" text-anchor="middle" fill="#f6dfaa">B</text><path d="M25 56h50" stroke="#d6b36a" stroke-width="2"/></svg></div>
-    <h3>Baccarat</h3><p>Choose Player or Banker.</p><button onclick="openGame('baccarat')">PLAY BACCARAT</button>
-  </article>
-  <article class="game-card c-video">
-    <div class="game-art"><svg viewBox="0 0 100 80"><g fill="#fff8ed" stroke="#d7c9b2"><rect x="7" y="15" width="25" height="48" rx="4"/><rect x="26" y="10" width="25" height="48" rx="4"/><rect x="45" y="15" width="25" height="48" rx="4"/><rect x="64" y="10" width="25" height="48" rx="4"/></g><text x="19" y="44" font-size="20" fill="#c43b50">A</text><text x="39" y="40" font-size="20" fill="#222">K</text><text x="57" y="44" font-size="20" fill="#c43b50">Q</text><text x="76" y="40" font-size="20" fill="#222">J</text></svg></div>
-    <h3>Video Poker</h3><p>Choose the cards you want to hold.</p><button onclick="openGame('video')">PLAY VIDEO POKER</button>
-  </article>
-  <article class="game-card c-craps">
-    <div class="game-art"><svg viewBox="0 0 100 80"><g transform="rotate(-12 37 42)"><rect x="13" y="20" width="40" height="40" rx="7" fill="#fff7e8"/><circle cx="25" cy="32" r="4" fill="#c94355"/><circle cx="41" cy="48" r="4" fill="#c94355"/><circle cx="25" cy="48" r="4" fill="#c94355"/></g><g transform="rotate(12 66 38)"><rect x="48" y="10" width="40" height="40" rx="7" fill="#fff7e8"/><circle cx="60" cy="22" r="4" fill="#222"/><circle cx="76" cy="38" r="4" fill="#222"/><circle cx="60" cy="38" r="4" fill="#222"/><circle cx="76" cy="22" r="4" fill="#222"/></g></svg></div>
-    <h3>Craps</h3><p>Roll the dice.</p><button onclick="openGame('craps')">PLAY CRAPS</button>
-  </article>
-  <article class="game-card c-wheel">
-    <div class="game-art"><svg viewBox="0 0 100 80"><circle cx="50" cy="42" r="33" fill="#d6ad5b"/><circle cx="50" cy="42" r="27" fill="#49305d"/><path d="M50 15v54M23 42h54M31 23l38 38M69 23L31 61" stroke="#f3d68e" stroke-width="3"/><circle cx="50" cy="42" r="10" fill="#f3d68e"/><text x="50" y="47" text-anchor="middle" font-size="12" fill="#38243b">XI</text></svg></div>
-    <h3>Lucky Wheel</h3><p>Give the wheel a spin.</p><button onclick="openGame('wheel')">SPIN THE WHEEL</button>
-  </article>
+<div class="section-head"><h2>The Games</h2><span>CHOOSE YOUR GAME</span></div>
+<main class="games">
+ <article class="game-card c-slots"><div class="art"><svg viewBox="0 0 100 75"><rect x="13" y="4" width="74" height="67" rx="12" fill="#ffce39" stroke="#fff2a2" stroke-width="3"/><rect x="20" y="13" width="60" height="43" rx="5" fill="#25102c"/><path d="M40 13v43M60 13v43" stroke="#ffce39" stroke-width="2"/><text x="30" y="44" font-size="26" fill="#fff">7</text><text x="48" y="44" font-size="26" fill="#ffdf48">7</text><text x="66" y="44" font-size="26" fill="#fff">7</text></svg></div><h3>Lucky Sevens</h3><p>Classic pub fruit-machine style.</p><button onclick="openGame('slots')">PLAY SLOTS</button></article>
+ <article class="game-card c-roulette"><div class="art"><svg viewBox="0 0 100 75"><circle cx="50" cy="38" r="34" fill="#d9ae55"/><circle cx="50" cy="38" r="29" fill="#176347" stroke="#fff0b0" stroke-width="2"/><circle cx="50" cy="38" r="23" fill="none" stroke="#d9ae55" stroke-width="9" stroke-dasharray="8 3"/><circle cx="50" cy="38" r="12" fill="#b88c43"/><circle cx="50" cy="38" r="5" fill="#fff0b0"/></svg></div><h3>Roulette</h3><p>Spin the wheel and watch the ball.</p><button onclick="openGame('roulette')">PLAY ROULETTE</button></article>
+ <article class="game-card c-blackjack"><div class="art"><svg viewBox="0 0 100 75"><g transform="rotate(-12 40 40)"><rect x="22" y="7" width="43" height="62" rx="5" fill="#fff8ed"/><text x="29" y="29" font-size="15" fill="#c53b54">A</text><text x="34" y="54" font-size="23" fill="#c53b54">♥</text></g><g transform="rotate(12 60 40)"><rect x="39" y="7" width="43" height="62" rx="5" fill="#fff8ed"/><text x="47" y="29" font-size="15" fill="#222">K</text><text x="51" y="54" font-size="23" fill="#222">♠</text></g></svg></div><h3>Blackjack</h3><p>Try to reach 21.</p><button onclick="openGame('blackjack')">PLAY BLACKJACK</button></article>
+ <article class="game-card c-poker"><div class="art"><svg viewBox="0 0 100 75"><g transform="rotate(-10 35 40)"><rect x="15" y="7" width="43" height="62" rx="5" fill="#fff8ed"/><text x="23" y="29" font-size="14" fill="#c53b54">Q</text><text x="28" y="54" font-size="23" fill="#c53b54">♦</text></g><g transform="rotate(10 65 40)"><rect x="43" y="7" width="43" height="62" rx="5" fill="#fff8ed"/><text x="51" y="29" font-size="14" fill="#222">A</text><text x="56" y="54" font-size="23" fill="#222">♠</text></g></svg></div><h3>Poker</h3><p>Five-card poker demo.</p><button onclick="openGame('poker')">PLAY POKER</button></article>
+ <article class="game-card c-baccarat"><div class="art"><svg viewBox="0 0 100 75"><rect x="12" y="9" width="76" height="57" rx="9" fill="#d6b36a"/><rect x="17" y="14" width="66" height="47" rx="6" fill="#382354"/><text x="50" y="47" font-family="Georgia" font-size="30" text-anchor="middle" fill="#f6dfaa">B</text></svg></div><h3>Baccarat</h3><p>Player or Banker?</p><button onclick="openGame('baccarat')">PLAY BACCARAT</button></article>
+ <article class="game-card c-video"><div class="art"><svg viewBox="0 0 100 75"><g fill="#fff8ed" stroke="#d7c9b2"><rect x="7" y="14" width="25" height="48" rx="4"/><rect x="26" y="9" width="25" height="48" rx="4"/><rect x="45" y="14" width="25" height="48" rx="4"/><rect x="64" y="9" width="25" height="48" rx="4"/></g><text x="19" y="43" font-size="20" fill="#c43b50">A</text><text x="39" y="39" font-size="20" fill="#222">K</text><text x="57" y="43" font-size="20" fill="#c43b50">Q</text><text x="76" y="39" font-size="20" fill="#222">J</text></svg></div><h3>Video Poker</h3><p>Hold the cards you choose.</p><button onclick="openGame('video')">PLAY VIDEO POKER</button></article>
+ <article class="game-card c-craps"><div class="art"><svg viewBox="0 0 100 75"><g transform="rotate(-12 37 42)"><rect x="13" y="18" width="40" height="40" rx="7" fill="#fff7e8"/><circle cx="25" cy="30" r="4" fill="#c94355"/><circle cx="41" cy="46" r="4" fill="#c94355"/><circle cx="25" cy="46" r="4" fill="#c94355"/></g><g transform="rotate(12 66 38)"><rect x="48" y="8" width="40" height="40" rx="7" fill="#fff7e8"/><circle cx="60" cy="20" r="4" fill="#222"/><circle cx="76" cy="36" r="4" fill="#222"/><circle cx="60" cy="36" r="4" fill="#222"/><circle cx="76" cy="20" r="4" fill="#222"/></g></svg></div><h3>Craps</h3><p>Roll the dice.</p><button onclick="openGame('craps')">PLAY CRAPS</button></article>
+ <article class="game-card c-wheel"><div class="art"><svg viewBox="0 0 100 75"><circle cx="50" cy="38" r="33" fill="#d6ad5b"/><circle cx="50" cy="38" r="27" fill="#49305d"/><path d="M50 11v54M23 38h54M31 19l38 38M69 19L31 57" stroke="#f3d68e" stroke-width="3"/><circle cx="50" cy="38" r="10" fill="#f3d68e"/><text x="50" y="43" text-anchor="middle" font-size="12" fill="#38243b">XI</text></svg></div><h3>Lucky Wheel</h3><p>Spin the colourful wheel.</p><button onclick="openGame('wheel')">SPIN THE WHEEL</button></article>
 </main>
 
 <section class="game-area" id="gameArea">
-  <div class="game-top"><h2 id="gameTitle">Game</h2><button class="back" onclick="closeGame()">← BACK TO GAMES</button></div>
-  <p class="game-desc" id="gameDesc"></p>
-  <div class="table" id="table"></div>
-  <div class="controls">
-    <div class="field"><label for="stake">STAKE (CHIPS)</label><input id="stake" type="number" min="1" max="100" value="10"></div>
-    <div class="field" id="choiceField"><label for="choice">YOUR PICK</label><input id="choice" type="text" value="red" maxlength="12"></div>
-    <button class="primary" id="playButton" onclick="playGame()">PLAY</button>
-  </div>
-  <div class="result" id="result">Choose your stake and play.</div>
-  <div class="notice">Virtual chips are for entertainment only. They have no cash value and cannot be bought, sold or exchanged for prizes.</div>
+ <div class="game-top"><h2 id="gameTitle">Game</h2><button class="back" onclick="closeGame()">← BACK TO GAMES</button></div>
+ <p class="game-desc" id="gameDesc"></p>
+ <div class="table" id="table"></div>
+ <div class="controls">
+  <div class="field"><label for="stake">STAKE · VIRTUAL CHIPS</label><input id="stake" type="number" min="1" max="100" value="10"></div>
+  <div class="field" id="choiceField"><label for="choice">YOUR PICK</label><input id="choice" type="text" value="red" maxlength="12"></div>
+  <button class="primary" id="playButton" onclick="playGame()">PLAY</button>
+ </div>
+ <div class="result" id="result">Choose your stake and play.</div>
+ <div class="notice">Virtual chips are for entertainment only. They have no cash value and cannot be bought, sold or exchanged for prizes.</div>
 </section>
-
-<footer>XI CASINO · THE SUTTON CLUB · EST. 2026</footer>
+<footer>©TOMAS SUTTON ENTERPRISES • 2027</footer>
 </div>
 
 <script>
-const KEY = "xi_sutton_club_chips";
-let chips = loadChips();
-let currentGame = "";
-let busy = false;
-let videoCards = [];
-let held = [];
-
-function loadChips(){
-  const value = localStorage.getItem(KEY);
-  if(value === null) return 1000;
-  const n = Number(value);
-  return Number.isFinite(n) && n >= 0 ? n : 1000;
-}
-function saveChips(){
-  localStorage.setItem(KEY,String(chips));
-  document.getElementById("balance").textContent = chips.toLocaleString("en-GB");
-}
-function setResult(message){document.getElementById("result").textContent=message}
-function stakeValue(){
-  const n = Math.floor(Number(document.getElementById("stake").value));
-  if(!Number.isFinite(n)||n<1||n>100){setResult("Choose a stake between 1 and 100 chips.");return null}
-  if(n>chips){setResult("You don't have enough chips for that stake.");return null}
-  return n;
-}
+const KEY="xi_sutton_club_chips";
+let chips=loadChips(),currentGame="",busy=false,videoCards=[],held=[];
+function loadChips(){const s=localStorage.getItem(KEY);if(s===null)return 1000;const n=Number(s);return Number.isFinite(n)&&n>=0?n:1000}
+function saveChips(){localStorage.setItem(KEY,String(chips));document.getElementById("balance").textContent=chips.toLocaleString("en-GB")}
+function setResult(s){document.getElementById("result").textContent=s}
+function stakeValue(){const n=Math.floor(Number(document.getElementById("stake").value));if(!Number.isFinite(n)||n<1||n>100){setResult("Choose a stake between 1 and 100 chips.");return null}if(n>chips){setResult("Not enough virtual chips.");return null}return n}
 function debit(n){if(n>chips)return false;chips-=n;saveChips();return true}
 function award(n){n=Math.floor(n);if(n>0){chips+=n;saveChips()}return n}
 function rand(n){return Math.floor(Math.random()*n)}
-function openGame(game){
-  currentGame=game;
-  const names={slots:"Lucky Sevens",roulette:"Roulette",blackjack:"Blackjack",poker:"Poker",baccarat:"Baccarat",video:"Video Poker",craps:"Craps",wheel:"Lucky Wheel"};
-  const desc={slots:"Three animated reels. Match symbols to receive a virtual-chip payout.",roulette:"Choose red, black or green. A simple virtual roulette simulation.",blackjack:"Draw cards and try to get closer to 21 than the dealer.",poker:"A simple five-card poker draw demonstration.",baccarat:"Choose Player or Banker and compare the totals.",video:"A five-card draw demonstration. Hold the cards you want to keep.",craps:"Roll two dice and see what the total is.",wheel:"Spin the colourful wheel for a virtual-chip result."};
-  document.getElementById("gameTitle").textContent=names[game];
-  document.getElementById("gameDesc").textContent=desc[game];
-  document.getElementById("gameArea").classList.add("active");
-  document.getElementById("gameArea").scrollIntoView({behavior:"smooth",block:"start"});
-  document.getElementById("choiceField").style.display=["roulette","baccarat"].includes(game)?"block":"none";
-  document.getElementById("choice").value=game==="roulette"?"red":"player";
-  document.getElementById("playButton").textContent=game==="wheel"?"SPIN":game==="slots"?"SPIN REELS":"PLAY";
-  document.getElementById("stake").value=10;
-  document.getElementById("table").innerHTML="";
-  setResult("Choose your stake and play.");
-  if(game==="slots") drawSlots();
-  if(game==="wheel") drawWheel();
-  if(game==="video") drawVideoStart();
+const names={slots:"Lucky Sevens",roulette:"Roulette",blackjack:"Blackjack",poker:"Poker",baccarat:"Baccarat",video:"Video Poker",craps:"Craps",wheel:"Lucky Wheel"};
+const descriptions={slots:"A bright, classic pub fruit-machine experience with three animated reels.",roulette:"Watch the wheel rotate and the ball travel around before it settles.",blackjack:"Draw cards and try to get closer to 21 than the dealer.",poker:"A five-card poker demonstration.",baccarat:"Choose Player or Banker and compare the totals.",video:"A five-card draw demonstration. Hold the cards you want to keep.",craps:"Roll two dice and see what the total is.",wheel:"Spin the colourful wheel for a virtual-chip result."};
+function openGame(g){
+ currentGame=g;document.getElementById("gameTitle").textContent=names[g];document.getElementById("gameDesc").textContent=descriptions[g];
+ document.getElementById("gameArea").classList.add("active");document.getElementById("gameArea").scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("choiceField").style.display=["roulette","baccarat"].includes(g)?"block":"none";
+ document.getElementById("choice").value=g==="roulette"?"red":"player";document.getElementById("stake").value=10;
+ document.getElementById("playButton").disabled=false;document.getElementById("playButton").textContent=g==="slots"?"SPIN REELS":g==="wheel"?"SPIN":"PLAY";
+ document.getElementById("table").className="table";setResult("Choose your stake and play.");
+ if(g==="slots")drawSlots();if(g==="roulette")drawRoulette();if(g==="wheel")drawWheel();if(g==="video")drawVideoStart();
 }
-function closeGame(){
-  document.getElementById("gameArea").classList.remove("active");
-  currentGame="";
-}
+function closeGame(){if(busy)return;document.getElementById("gameArea").classList.remove("active");currentGame=""}
+const symbols=["7","🍒","🍋","🔔","★","BAR"];
 function drawSlots(){
-  document.getElementById("table").innerHTML='<div class="reels"><div class="reel"><span class="reel-symbol">7</span></div><div class="reel"><span class="reel-symbol">♛</span></div><div class="reel"><span class="reel-symbol">♦</span></div></div>';
+ document.getElementById("table").classList.add("slot-table");
+ document.getElementById("table").innerHTML=`<div class="fruit-machine">
+ <div class="machine-top">LUCKY <span>SEVENS</span></div>
+ <div class="machine-lights">${Array.from({length:16},()=>"<i></i>").join("")}</div>
+ <div class="reel-window">${[0,1,2].map((n)=>`<div class="reel" id="reel${n}"><span class="reel-symbol">${["7","🍒","🔔"][n]}</span></div>`).join("")}</div>
+ <div class="machine-payline">★ ★ ★ &nbsp; LINE UP THE SYMBOLS &nbsp; ★ ★ ★</div>
+ <div class="machine-lamps"><span>LUCKY 7</span><span>FRUIT MACHINE</span><span>WIN LINE</span></div>
+ <div class="machine-lever"><button id="slotSpinButton" onclick="playGame()">SPIN REELS</button></div>
+ <div class="slot-result" id="slotResult">READY TO SPIN</div></div>`;
 }
-function drawWheel(){
-  document.getElementById("table").innerHTML='<div class="wheel" id="wheel"></div>';
+function drawRoulette(){
+ const wheelOrder=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+ const labels=wheelOrder.map((n,i)=>`<span class="wheel-label" style="transform:rotate(${i*360/37}deg) translateY(-1px)">${n}</span>`).join("");
+ document.getElementById("table").classList.add("roulette-table");
+ document.getElementById("table").innerHTML=`<div class="roulette-stage"><div class="wheel-wrap" id="wheelWrap"><div class="wheel-pointer"></div><div class="roulette-wheel" id="rouletteWheel"></div><div class="wheel-labels" id="wheelLabels">${labels}</div><div class="ball-track" id="ballTrack"><div class="ball"></div></div><div class="wheel-hub">XI</div></div><div class="roulette-readout"><strong id="rouletteNumber">—</strong><span id="rouletteColour">READY</span><small>EUROPEAN WHEEL · 0–36</small></div></div>`;
 }
-const suits=["♠","♥","♦","♣"];
-const ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-function makeCard(){
-  const rank=ranks[rand(ranks.length)],suit=suits[rand(4)];
-  return {rank,suit,value:rank==="A"?11:["K","Q","J"].includes(rank)?10:Number(rank)||10};
-}
-function cardHTML(c){
-  if(!c)return '<div class="playing-card card-back"></div>';
-  const red=c.suit==="♥"||c.suit==="♦";
-  return `<div class="playing-card ${red?"red":""}"><div class="card-rank">${c.rank}<br>${c.suit}</div><div class="card-suit">${c.suit}</div><div class="card-bottom">${c.rank}${c.suit}</div></div>`;
-}
-function drawCards(cards){
-  document.getElementById("table").innerHTML=cards.map(cardHTML).join("");
-}
+function drawWheel(){document.getElementById("table").innerHTML='<div class="wheel-prize" id="prizeWheel"></div>'}
+const suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+function makeCard(){const rank=ranks[rand(13)],suit=suits[rand(4)];return{rank,suit,value:rank==="A"?11:["K","Q","J"].includes(rank)?10:Number(rank)||10}}
+function cardHTML(c){if(!c)return"";const red=c.suit==="♥"||c.suit==="♦";return `<div class="playing-card ${red?"red":""}"><div>${c.rank}<br>${c.suit}</div><div class="card-suit">${c.suit}</div><div class="card-bottom">${c.rank}${c.suit}</div></div>`}
+function drawCards(cards){document.getElementById("table").innerHTML=cards.map(cardHTML).join("")}
 function playGame(){
-  if(busy)return;
-  const bet=stakeValue();if(bet===null)return;
-  if(!debit(bet)){setResult("Not enough chips.");return}
-  busy=true;
-  document.getElementById("playButton").disabled=true;
-  const finish=()=>{busy=false;document.getElementById("playButton").disabled=false};
-  if(currentGame==="slots"){playSlots(bet,finish);return}
-  if(currentGame==="roulette"){playRoulette(bet);finish();return}
-  if(currentGame==="blackjack"){playBlackjack(bet);finish();return}
-  if(currentGame==="poker"){playPoker(bet);finish();return}
-  if(currentGame==="baccarat"){playBaccarat(bet);finish();return}
-  if(currentGame==="video"){playVideo(bet);finish();return}
-  if(currentGame==="craps"){playCraps(bet);finish();return}
-  if(currentGame==="wheel"){playWheel(bet,finish);return}
-  finish();
+ if(busy)return;
+ const bet=stakeValue();if(bet===null)return;
+ if(!debit(bet))return;
+ busy=true;document.getElementById("playButton").disabled=true;
+ const finish=()=>{busy=false;document.getElementById("playButton").disabled=false};
+ if(currentGame==="slots"){playSlots(bet,finish);return}
+ if(currentGame==="roulette"){playRoulette(bet,finish);return}
+ if(currentGame==="blackjack")playBlackjack(bet);
+ if(currentGame==="poker")playPoker(bet);
+ if(currentGame==="baccarat")playBaccarat(bet);
+ if(currentGame==="video")playVideo(bet);
+ if(currentGame==="craps")playCraps(bet);
+ if(currentGame==="wheel"){playWheel(bet,finish);return}
+ finish();
 }
+
+/* SLOT MACHINE: three reels stop one after another */
 function playSlots(bet,finish){
-  const symbols=["7","♛","♦","★","♣","●"];
-  const reels=[...document.querySelectorAll(".reel")];
-  if(!reels.length)drawSlots();
-  const current=[...document.querySelectorAll(".reel")];
-  current.forEach(r=>r.classList.add("spinning"));
-  let stopped=0,values=[];
-  current.forEach((reel,i)=>{
-    const span=reel.querySelector(".reel-symbol");
-    const timer=setInterval(()=>{span.textContent=symbols[rand(symbols.length)]},75);
-    setTimeout(()=>{
-      clearInterval(timer);
-      const value=symbols[rand(symbols.length)];
-      values[i]=value;span.textContent=value;
-      span.classList.toggle("seven",value==="7");
-      reel.classList.remove("spinning");
-      stopped++;
-      if(stopped===3){
-        let payout=0;
-        if(values.every(v=>v===values[0]))payout=values[0]==="7"?bet*8:bet*5;
-        else if(values.filter(v=>v==="7").length===2)payout=bet*2;
-        else if(values.filter(v=>v==="♦").length===2)payout=bet*2;
-        if(payout){award(payout);setResult("WIN! "+values.join("  ")+" — "+payout.toLocaleString("en-GB")+" chips returned.");}
-        else setResult(values.join("  ")+" — no match this time.");
-        finish();
-      }
-    },950+i*650);
-  });
+ const reels=[0,1,2].map(i=>document.getElementById("reel"+i));
+ if(!reels[0]){award(bet);finish();return}
+ document.getElementById("slotSpinButton").disabled=true;
+ const chosen=[],items=["7","🍒","🍋","🔔","★","BAR"];
+ reels.forEach((reel,i)=>{
+  const span=reel.querySelector(".reel-symbol");reel.classList.add("spinning");
+  const timer=setInterval(()=>{span.textContent=items[rand(items.length)]},65);
+  setTimeout(()=>{
+   clearInterval(timer);const v=items[rand(items.length)];chosen[i]=v;span.textContent=v;
+   span.classList.remove("spinning");span.classList.toggle("seven",v==="7");
+   if(chosen.filter(x=>x!==undefined).length===3){
+    let payout=0;
+    if(chosen.every(x=>x===chosen[0]))payout=chosen[0]==="7"?bet*8:bet*5;
+    else if(chosen.filter(x=>x==="7").length===2)payout=bet*2;
+    else if(chosen.filter(x=>x==="BAR").length===2)payout=bet*2;
+    const msg=payout?`WIN! ${chosen.join("  ")} — ${payout} chips returned.`:`${chosen.join("  ")} — no match this spin.`;
+    if(payout)award(payout);
+    const out=document.getElementById("slotResult");out.textContent=msg;out.classList.toggle("win",!!payout);
+    setResult(msg);document.getElementById("slotSpinButton").disabled=false;finish();
+   }
+  },1100+i*850);
+ });
 }
-function playRoulette(bet){
-  const pick=document.getElementById("choice").value.trim().toLowerCase();
-  if(!["red","black","green"].includes(pick)){award(bet);setResult("Choose red, black or green. Your stake has been returned.");return}
-  const n=rand(37),colour=n===0?"green":n%2===0?"black":"red";
-  document.getElementById("table").innerHTML=`<div style="font-family:Georgia;font-size:52px;color:${colour==="red"?"#ff7181":colour==="black"?"#fff":"#76e4a9"}">${n}</div><div style="font-size:17px;text-transform:uppercase">${colour}</div>`;
-  if(pick===colour){const payout=colour==="green"?bet*14:bet*2;award(payout);setResult("The ball landed on "+colour+". You receive "+payout+" chips.");}
-  else setResult("The ball landed on "+colour+". Your stake is lost.");
+
+/* ROULETTE: rotating wheel plus independent orbiting ball */
+function playRoulette(bet,finish){
+ const pick=document.getElementById("choice").value.trim().toLowerCase();
+ if(!["red","black","green"].includes(pick)){award(bet);setResult("Choose red, black or green. Your stake has been returned.");finish();return}
+ const order=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+ const redNums=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+ const idx=rand(37),number=order[idx],colour=number===0?"green":redNums.has(number)?"red":"black";
+ const sector=360/37,rotation=360-(idx+.5)*sector+360*6;
+ const wheel=document.getElementById("rouletteWheel"),labels=document.getElementById("wheelLabels"),track=document.getElementById("ballTrack"),wrap=document.getElementById("wheelWrap");
+ wheel.style.transition="none";labels.style.transition="none";track.style.transition="none";
+ wheel.style.transform="rotate(0deg)";labels.style.transform="rotate(0deg)";track.style.transform="rotate(0deg)";
+ void wheel.offsetWidth;
+ wheel.style.transition="transform 5s cubic-bezier(.12,.65,.13,1)";
+ labels.style.transition="transform 5s cubic-bezier(.12,.65,.13,1)";
+ track.style.transition="transform 5s cubic-bezier(.12,.65,.13,1)";
+ wrap.classList.add("wheel-spinning");
+ wheel.style.transform=`rotate(${rotation}deg)`;labels.style.transform=`rotate(${rotation}deg)`;
+ track.style.transform="rotate(-2160deg)";
+ document.getElementById("rouletteNumber").textContent="…";
+ document.getElementById("rouletteColour").textContent="SPINNING";
+ setResult("The wheel is spinning. Watch the ball...");
+ setTimeout(()=>{
+  wrap.classList.remove("wheel-spinning");
+  document.getElementById("rouletteNumber").textContent=number;
+  document.getElementById("rouletteColour").textContent=colour.toUpperCase();
+  document.getElementById("rouletteNumber").style.color=colour==="red"?"#ff7181":colour==="black"?"#ffffff":"#64e7a2";
+  if(pick===colour){const payout=colour==="green"?bet*14:bet*2;award(payout);setResult(`The ball landed on ${number} ${colour}. ${payout} chips returned.`)}
+  else setResult(`The ball landed on ${number} ${colour}. Your stake was used.`);
+  finish();
+ },5100);
 }
-function total(cards){
-  let sum=cards.reduce((a,c)=>a+c.value,0),aces=cards.filter(c=>c.rank==="A").length;
-  while(sum>21&&aces>0){sum-=10;aces--}
-  return sum;
-}
+function total(cards){let s=cards.reduce((a,c)=>a+c.value,0),aces=cards.filter(c=>c.rank==="A").length;while(s>21&&aces){s-=10;aces--}return s}
 function playBlackjack(bet){
-  let player=[makeCard(),makeCard()],dealer=[makeCard(),makeCard()];
-  while(total(player)<17)player.push(makeCard());
-  while(total(dealer)<17)dealer.push(makeCard());
-  const p=total(player),d=total(dealer);
-  document.getElementById("table").innerHTML='<div style="width:100%;text-align:center;color:#f2d995">YOUR HAND · '+p+'</div>'+player.map(cardHTML).join("")+'<div style="width:100%;text-align:center;color:#f2d995">DEALER · '+d+'</div>'+dealer.map(cardHTML).join("");
-  if(p>21){setResult("Bust! Dealer wins.")}
-  else if(d>21||p>d){const payout=p===21&&player.length===2?bet*2.5:bet*2;award(payout);setResult("You win! "+Math.floor(payout)+" chips returned.");}
-  else if(p===d){award(bet);setResult("Push — your stake has been returned.");}
-  else setResult("Dealer wins this hand.");
+ const p=[makeCard(),makeCard()],d=[makeCard(),makeCard()];
+ while(total(p)<17)p.push(makeCard());while(total(d)<17)d.push(makeCard());
+ const a=total(p),b=total(d);
+ document.getElementById("table").innerHTML=`<div style="width:100%;text-align:center;color:#f2d995">YOUR HAND · ${a}</div>${p.map(cardHTML).join("")}<div style="width:100%;text-align:center;color:#f2d995">DEALER · ${b}</div>${d.map(cardHTML).join("")}`;
+ if(a>21)setResult("Bust. Dealer wins.");
+ else if(b>21||a>b){const pay=a===21&&p.length===2?Math.floor(bet*2.5):bet*2;award(pay);setResult(`You win. ${pay} chips returned.`)}
+ else if(a===b){award(bet);setResult("Push. Your stake is returned.")}
+ else setResult("Dealer wins this hand.");
 }
 function playPoker(bet){
-  const hand=Array.from({length:5},makeCard);
-  drawCards(hand);
-  const values=hand.map(c=>c.value).sort((a,b)=>a-b);
-  const counts={};hand.forEach(c=>counts[c.rank]=(counts[c.rank]||0)+1);
-  const pairs=Object.values(counts).filter(n=>n===2).length;
-  const three=Object.values(counts).includes(3),four=Object.values(counts).includes(4);
-  const flush=hand.every(c=>c.suit===hand[0].suit);
-  const unique=[...new Set(hand.map(c=>c.value))].sort((a,b)=>a-b);
-  const straight=unique.length===5&&unique[4]-unique[0]===4;
-  let name="High card",mult=0;
-  if(pairs===2){name="Two pair";mult=1}
-  if(pairs===1){name="One pair";mult=0.5}
-  if(three){name="Three of a kind";mult=2}
-  if(straight){name="Straight";mult=3}
-  if(flush){name="Flush";mult=4}
-  if(three&&pairs===1){name="Full house";mult=6}
-  if(four){name="Four of a kind";mult=10}
-  if(straight&&flush){name="Straight flush";mult=15}
-  if(mult){const payout=Math.floor(bet*mult);award(payout);setResult(name+"! "+payout+" chips returned.");}
-  else setResult(name+". No payout on this hand.");
+ const hand=Array.from({length:5},makeCard),counts={};hand.forEach(c=>counts[c.rank]=(counts[c.rank]||0)+1);
+ const vals=Object.values(counts),pairs=vals.filter(x=>x===2).length,flush=hand.every(c=>c.suit===hand[0].suit);
+ const nums=hand.map(c=>c.value).sort((a,b)=>a-b),straight=new Set(nums).size===5&&nums[4]-nums[0]===4;
+ let name="High card",mult=0;
+ if(pairs===1){name="One pair";mult=.5}if(pairs===2){name="Two pair";mult=1}
+ if(vals.includes(3)){name="Three of a kind";mult=2}if(straight){name="Straight";mult=3}
+ if(flush){name="Flush";mult=4}if(vals.includes(3)&&pairs===1){name="Full house";mult=6}
+ if(vals.includes(4)){name="Four of a kind";mult=10}if(straight&&flush){name="Straight flush";mult=15}
+ drawCards(hand);if(mult){const pay=Math.floor(bet*mult);award(pay);setResult(`${name}. ${pay} chips returned.`)}else setResult(name+". No payout.");
 }
 function playBaccarat(bet){
-  const pick=document.getElementById("choice").value.trim().toLowerCase();
-  if(!["player","banker"].includes(pick)){award(bet);setResult("Choose Player or Banker. Your stake has been returned.");return}
-  const p=[makeCard(),makeCard()],b=[makeCard(),makeCard()];
-  const score=cards=>cards.reduce((s,c)=>s+(c.value===10?0:c.value===11?1:c.value),0)%10;
-  const ps=score(p),bs=score(b);
-  document.getElementById("table").innerHTML='<div style="width:100%;text-align:center;color:#f2d995">PLAYER · '+ps+'</div>'+p.map(cardHTML).join("")+'<div style="width:100%;text-align:center;color:#f2d995">BANKER · '+bs+'</div>'+b.map(cardHTML).join("");
-  const winner=ps===bs?"tie":ps>bs?"player":"banker";
-  if(pick===winner){const payout=winner==="tie"?bet*8:bet*2;award(payout);setResult("Correct — "+winner+" wins. "+payout+" chips returned.");}
-  else setResult(winner.toUpperCase()+" wins. Your stake is lost.");
+ const pick=document.getElementById("choice").value.trim().toLowerCase();
+ if(!["player","banker"].includes(pick)){award(bet);setResult("Choose Player or Banker. Stake returned.");return}
+ const p=[makeCard(),makeCard()],b=[makeCard(),makeCard()];
+ const score=cs=>cs.reduce((s,c)=>s+(c.value>=10?0:c.value),0)%10,ps=score(p),bs=score(b);
+ document.getElementById("table").innerHTML=`<div style="width:100%;text-align:center;color:#f2d995">PLAYER · ${ps}</div>${p.map(cardHTML).join("")}<div style="width:100%;text-align:center;color:#f2d995">BANKER · ${bs}</div>${b.map(cardHTML).join("")}`;
+ const win=ps===bs?"tie":ps>bs?"player":"banker";
+ if(pick===win){const pay=win==="tie"?bet*8:bet*2;award(pay);setResult(`${win.toUpperCase()} wins. ${pay} chips returned.`)}else setResult(`${win.toUpperCase()} wins.`);
 }
 function drawVideoStart(){
-  videoCards=Array.from({length:5},makeCard);held=[];
-  document.getElementById("table").innerHTML=videoCards.map((c,i)=>`<div onclick="toggleHold(${i})" id="vc${i}">${cardHTML(c)}<div style="text-align:center;font-size:10px;margin-top:5px;color:#f3d995">HOLD</div></div>`).join("");
+ videoCards=Array.from({length:5},makeCard);held=[];
+ document.getElementById("table").innerHTML=videoCards.map((c,i)=>`<div onclick="toggleHold(${i})" id="vc${i}" style="cursor:pointer">${cardHTML(c)}<div style="text-align:center;font-size:10px;margin-top:5px;color:#f3d995">HOLD</div></div>`).join("");
 }
-function toggleHold(i){
-  if(currentGame!=="video"||busy)return;
-  if(held.includes(i))held=held.filter(x=>x!==i);else held.push(i);
-  const el=document.getElementById("vc"+i);
-  if(el)el.style.outline=held.includes(i)?"3px solid #e9c77c":"none";
-}
+function toggleHold(i){if(currentGame!=="video"||busy)return;held=held.includes(i)?held.filter(x=>x!==i):[...held,i];const el=document.getElementById("vc"+i);if(el)el.style.outline=held.includes(i)?"3px solid #e9c77c":"none"}
 function playVideo(bet){
-  if(videoCards.length!==5)drawVideoStart();
-  videoCards=videoCards.map((c,i)=>held.includes(i)?c:makeCard());
-  const hand=videoCards,counts={};hand.forEach(c=>counts[c.rank]=(counts[c.rank]||0)+1);
-  const vals=Object.values(counts),pairs=vals.filter(x=>x===2).length;
-  const flush=hand.every(c=>c.suit===hand[0].suit);
-  const sorted=hand.map(c=>c.value).sort((a,b)=>a-b);
-  const straight=new Set(sorted).size===5&&sorted[4]-sorted[0]===4;
-  let label="No winning hand",mult=0;
-  if(pairs===1){label="Pair";mult=.5}
-  if(pairs===2){label="Two pair";mult=1}
-  if(vals.includes(3)){label="Three of a kind";mult=2}
-  if(straight){label="Straight";mult=3}
-  if(flush){label="Flush";mult=4}
-  if(vals.includes(3)&&pairs===1){label="Full house";mult=6}
-  if(vals.includes(4)){label="Four of a kind";mult=10}
-  if(straight&&flush){label="Straight flush";mult=15}
-  drawCards(hand);
-  if(mult){const payout=Math.floor(bet*mult);award(payout);setResult(label+" — "+payout+" chips returned.");}
-  else setResult(label+". Try another hand.");
-  held=[];videoCards=[];
+ if(videoCards.length!==5){award(bet);setResult("Start a new hand first.");return}
+ const hand=videoCards.map((c,i)=>held.includes(i)?c:makeCard()),counts={};hand.forEach(c=>counts[c.rank]=(counts[c.rank]||0)+1);
+ const vals=Object.values(counts),pairs=vals.filter(x=>x===2).length,flush=hand.every(c=>c.suit===hand[0].suit),nums=hand.map(c=>c.value).sort((a,b)=>a-b),straight=new Set(nums).size===5&&nums[4]-nums[0]===4;
+ let label="No winning hand",mult=0;
+ if(pairs===1){label="One pair";mult=.5}if(pairs===2){label="Two pair";mult=1}if(vals.includes(3)){label="Three of a kind";mult=2}
+ if(straight){label="Straight";mult=3}if(flush){label="Flush";mult=4}if(vals.includes(3)&&pairs===1){label="Full house";mult=6}
+ if(vals.includes(4)){label="Four of a kind";mult=10}if(straight&&flush){label="Straight flush";mult=15}
+ drawCards(hand);if(mult){const pay=Math.floor(bet*mult);award(pay);setResult(`${label}. ${pay} chips returned.`)}else setResult(label+".");
+ videoCards=[];held=[];
 }
 function playCraps(bet){
-  const a=rand(6)+1,b=rand(6)+1,sum=a+b;
-  const faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
-  document.getElementById("table").innerHTML=`<div class="dice">${faces[a-1]} ${faces[b-1]}</div><div style="width:100%;text-align:center;font-size:20px">TOTAL: ${sum}</div>`;
-  if(sum===7||sum===11){const payout=bet*2;award(payout);setResult("You rolled "+sum+" — "+payout+" chips returned.");}
-  else setResult("You rolled "+sum+". No payout this round.");
+ const a=rand(6)+1,b=rand(6)+1,sum=a+b,faces=["⚀","⚁","⚂","⚃","⚄","⚅"];
+ document.getElementById("table").innerHTML=`<div class="dice">${faces[a-1]} ${faces[b-1]}</div><div style="width:100%;text-align:center;font-size:20px">TOTAL: ${sum}</div>`;
+ if(sum===7||sum===11){award(bet*2);setResult(`You rolled ${sum}. ${bet*2} chips returned.`)}else setResult(`You rolled ${sum}. No payout this round.`);
 }
 function playWheel(bet,finish){
-  const wheel=document.getElementById("wheel");
-  if(!wheel)drawWheel();
-  const w=document.getElementById("wheel");
-  const outcome=rand(8),payouts=[0,bet,bet*2,0,bet*3,0,bet*2,bet*5];
-  w.style.transform="rotate("+(1440+outcome*45+rand(30))+"deg)";
-  setTimeout(()=>{
-    const payout=payouts[outcome];
-    if(payout){award(payout);setResult("The wheel landed on a winning section. "+payout+" chips returned.");}
-    else setResult("The wheel stopped on a no-win section.");
-    finish();
-  },3100);
+ const w=document.getElementById("prizeWheel"),out=rand(8),pays=[0,bet,bet*2,0,bet*3,0,bet*2,bet*5];
+ w.style.transform=`rotate(${1440+out*45+rand(30)}deg)`;
+ setTimeout(()=>{if(pays[out]){award(pays[out]);setResult(`${pays[out]} chips returned.`)}else setResult("The wheel stopped on a no-win section.");finish()},3100);
 }
 saveChips();
 </script>
