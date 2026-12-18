@@ -3,1088 +3,368 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#100b19">
 <title>XI Casino | The Dynasty Club</title>
-
 <style>
-:root {
-  --bg:#100b19;
-  --panel:#1b1428;
-  --panel2:#251b35;
-  --line:#392b4c;
-  --text:#f7f2ff;
-  --muted:#a99bb9;
-  --pink:#ff4fa3;
-  --purple:#a66bff;
-  --blue:#4e9dff;
-  --cyan:#42e6df;
-  --green:#65e6a3;
-  --gold:#e9c477;
-}
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 10% 0%,#35204c 0,transparent 38%),
-    radial-gradient(ellipse at 100% 20%,#182c50 0,transparent 35%),
-    var(--bg);
-  color:var(--text);
-  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-
-button { font:inherit; cursor:pointer; }
-
-header {
-  padding:22px 20px;
-  border-bottom:1px solid #ffffff12;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#100b19ed;
-  backdrop-filter:blur(18px);
-}
-
-.brand {
-  font-size:23px;
-  font-weight:950;
-  letter-spacing:2px;
-}
-
-.brand span {
-  background:linear-gradient(100deg,var(--pink),var(--purple),var(--cyan));
-  color:transparent;
-  background-clip:text;
-}
-
-.subtitle {
-  font-size:9px;
-  color:var(--muted);
-  letter-spacing:3px;
-  margin-top:4px;
-}
-
-.balance {
-  background:linear-gradient(120deg,#39264c,#211b37);
-  border:1px solid #a66bff55;
-  border-radius:14px;
-  padding:10px 14px;
-  text-align:right;
-  min-width:115px;
-}
-
-.balance small {
-  color:var(--muted);
-  display:block;
-  font-size:9px;
-  letter-spacing:1px;
-}
-
-.balance strong {
-  color:var(--gold);
-  font-size:17px;
-}
-
-main {
-  max-width:1100px;
-  margin:auto;
-  padding:25px 16px 60px;
-}
-
-.hero {
-  padding:30px 20px;
-  border:1px solid #ffffff12;
-  border-radius:23px;
-  background:linear-gradient(120deg,#281a39,#17243b);
-  margin-bottom:25px;
-  position:relative;
-  overflow:hidden;
-}
-
-.hero:after {
-  content:"XI";
-  position:absolute;
-  right:15px;
-  top:-25px;
-  font-size:150px;
-  font-weight:1000;
-  color:#ffffff08;
-  pointer-events:none;
-}
-
-.hero h1 {
-  font-size:clamp(27px,6vw,43px);
-  margin:0 0 8px;
-  letter-spacing:-1px;
-}
-
-.gradient {
-  background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue),var(--cyan));
-  background-clip:text;
-  color:transparent;
-}
-
-.hero p {
-  color:var(--muted);
-  margin:0;
-  font-size:13px;
-}
-
-.section-title {
-  font-size:18px;
-  margin:28px 0 14px;
-}
-
-.games {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-
-.game {
-  min-height:130px;
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:17px;
-  background:linear-gradient(145deg,#21182e,#171321);
-  color:var(--text);
-  text-align:left;
-  transition:.2s;
-}
-
-.game:active { transform:scale(.98); }
-
-.game:hover {
-  border-color:#a66bff;
-  transform:translateY(-2px);
-}
-
-.game-symbol {
-  height:38px;
-  font-size:27px;
-  margin-bottom:10px;
-}
-
-.game h3 {
-  margin:0 0 5px;
-  font-size:15px;
-}
-
-.game p {
-  color:var(--muted);
-  font-size:11px;
-  margin:0;
-}
-
-.game.active {
-  border-color:var(--purple);
-  box-shadow:0 0 22px #a66bff20;
-}
-
-#gameArea {
-  display:none;
-  margin-top:25px;
-  padding:20px;
-  border:1px solid var(--line);
-  background:linear-gradient(145deg,#21182e,#15111f);
-  border-radius:22px;
-}
-
-.game-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:18px;
-}
-
-.game-top h2 { margin:0; }
-
-.back {
-  color:var(--muted);
-  background:#ffffff0b;
-  border:1px solid var(--line);
-  padding:9px 13px;
-  border-radius:10px;
-}
-
-.table {
-  min-height:190px;
-  background:radial-gradient(ellipse,#185b4a,#103b35 65%,#102a29);
-  border:5px solid #6b4935;
-  outline:1px solid #d4a66a55;
-  border-radius:100px;
-  padding:25px 12px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  gap:15px;
-  margin:15px 0;
-  overflow:hidden;
-}
-
-.table-label {
-  font-size:10px;
-  letter-spacing:2px;
-  color:#d5e8d8;
-}
-
-.controls {
-  display:flex;
-  flex-wrap:wrap;
-  gap:9px;
-  justify-content:center;
-  margin-top:15px;
-}
-
-.btn {
-  padding:12px 19px;
-  border:0;
-  border-radius:12px;
-  color:white;
-  font-weight:750;
-  background:linear-gradient(100deg,#9b54ed,#526dff);
-}
-
-.btn.secondary {
-  background:#30253e;
-  border:1px solid #59476d;
-}
-
-.btn:disabled { opacity:.4; cursor:not-allowed; }
-
-.result {
-  text-align:center;
-  min-height:25px;
-  color:var(--gold);
-  font-weight:700;
-  margin:15px 0 5px;
-}
-
-.stake {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:10px;
-  margin:15px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.stake input {
-  width:75px;
-  padding:9px;
-  background:#100b19;
-  color:white;
-  border:1px solid var(--line);
-  border-radius:9px;
-  text-align:center;
-}
-
-/* LUCKY SEVENS */
-
-.slot-machine {
-  width:min(100%,420px);
-  margin:auto;
-  padding:19px;
-  border-radius:24px;
-  background:linear-gradient(145deg,#9d174e,#391333 45%,#160e25);
-  border:3px solid #e5a4c7;
-  box-shadow:0 15px 40px #0008,inset 0 0 25px #ff8fc522;
-}
-
-.slot-heading {
-  text-align:center;
-  font-weight:1000;
-  letter-spacing:4px;
-  font-size:23px;
-  margin-bottom:16px;
-  color:#ffe4a8;
-  text-shadow:0 2px 10px #ffcf6a66;
-}
-
-.slot-window {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  padding:12px;
-  background:#090711;
-  border:4px solid #e5bd75;
-  border-radius:15px;
-  box-shadow:inset 0 0 20px #000;
-}
-
-.reel {
-  height:112px;
-  background:linear-gradient(#fff,#e8e5ec);
-  border-radius:9px;
-  overflow:hidden;
-  position:relative;
-  color:#21152c;
-}
-
-.reel:after {
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(#0002,transparent 25%,transparent 75%,#0002);
-}
-
-.reel-strip {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  transform:translateY(0);
-}
-
-.reel-symbol {
-  height:112px;
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-}
-
-.reel-symbol svg {
-  width:68px;
-  height:68px;
-}
-
-.slot-payline {
-  text-align:center;
-  color:#ffe2a3;
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:10px;
-}
-
-.slot-lever {
-  display:block;
-  margin:15px auto 0;
-  padding:14px 30px;
-  border-radius:50px;
-  border:2px solid #ffe0a2;
-  background:linear-gradient(100deg,#ff4d9c,#a832a5);
-  color:white;
-  font-weight:1000;
-  letter-spacing:2px;
-  box-shadow:0 5px 0 #631849;
-}
-
-.slot-lever:disabled { opacity:.5; }
-
-.slot-machine.win {
-  animation:winGlow .7s ease-in-out 3;
-}
-
-@keyframes winGlow {
-  50% { box-shadow:0 0 35px #ffdc72,0 0 65px #ff4fa3; }
-}
-
-/* PLAYING CARDS */
-
-.card-row {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  gap:7px;
-  flex-wrap:wrap;
-  min-height:112px;
-}
-
-.playing-card {
-  width:64px;
-  height:91px;
-  background:linear-gradient(145deg,#fff,#e9e6ed);
-  border-radius:8px;
-  color:#17121e;
-  position:relative;
-  box-shadow:0 5px 12px #0006;
-  border:1px solid #c9c3d0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-family:Georgia,serif;
-  flex-shrink:0;
-  user-select:none;
-}
-
-.playing-card.red { color:#d52d55; }
-
-.playing-card .corner {
-  position:absolute;
-  top:4px;
-  left:5px;
-  font-size:13px;
-  line-height:13px;
-  font-weight:bold;
-  text-align:center;
-}
-
-.playing-card .corner.bottom {
-  top:auto;
-  left:auto;
-  right:5px;
-  bottom:4px;
-  transform:rotate(180deg);
-}
-
-.playing-card .face {
-  font-size:35px;
-}
-
-.playing-card .rank {
-  font-size:11px;
-}
-
-.playing-card.back-card {
-  background:repeating-linear-gradient(45deg,#342052,#342052 5px,#7650a1 5px,#7650a1 8px);
-  border:3px solid #e8d8ff;
-}
-
-.playing-card.back-card:after {
-  content:"XI";
-  color:#fff;
-  font-weight:1000;
-  font-size:20px;
-  border:1px solid #ffffffaa;
-  border-radius:5px;
-  padding:8px;
-}
-
-.playing-card.held {
-  outline:3px solid var(--gold);
-  transform:translateY(-7px);
-}
-
-.card-button {
-  background:transparent;
-  border:0;
-  padding:3px;
-  color:white;
-}
-
-.card-button small {
-  display:block;
-  font-size:9px;
-  color:var(--gold);
-  margin-top:5px;
-}
-
-.hand-area {
-  width:100%;
-  text-align:center;
-  margin:7px 0;
-}
-
-.hand-area strong {
-  display:block;
-  font-size:11px;
-  letter-spacing:2px;
-  margin-bottom:9px;
-  color:#d8eee1;
-}
-
-footer {
-  border-top:1px solid #ffffff12;
-  padding:20px;
-  text-align:center;
-  color:#8c7e9b;
-  font-size:10px;
-  letter-spacing:1px;
-}
-
-.notice {
-  font-size:11px;
-  color:var(--muted);
-  text-align:center;
-  line-height:1.6;
-  margin-top:25px;
-}
-
-@media(min-width:700px) {
-  .games { grid-template-columns:repeat(4,minmax(0,1fr)); }
-  main { padding-top:35px; }
-  .game { min-height:150px; }
-}
-
-@media(max-width:360px) {
-  .playing-card { width:55px; height:82px; }
-  .playing-card .face { font-size:29px; }
-  .table { border-radius:35px; }
-}
+:root{--bg:#100b19;--panel:#1b1428;--line:#392b4c;--text:#f7f2ff;--muted:#a99bb9;--pink:#ff4fa3;--purple:#a66bff;--blue:#4e9dff;--cyan:#42e6df;--gold:#e9c477}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#35204c,transparent 38%),radial-gradient(ellipse at 100% 20%,#182c50,transparent 35%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12;position:sticky;top:0;z-index:10;background:#100b19ed;backdrop-filter:blur(18px)}
+.brand{font-size:23px;font-weight:950;letter-spacing:2px}
+.brand span{background:linear-gradient(100deg,var(--pink),var(--purple),var(--cyan));color:transparent;background-clip:text}
+.subtitle{font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:4px}
+.balance{background:linear-gradient(120deg,#39264c,#211b37);border:1px solid #a66bff55;border-radius:14px;padding:10px 14px;text-align:right;min-width:120px}
+.balance small{color:var(--muted);display:block;font-size:9px;letter-spacing:1px}
+.balance strong{color:var(--gold);font-size:18px}
+main{max-width:1100px;margin:auto;padding:25px 16px 60px}
+.hero{padding:30px 20px;border:1px solid #ffffff12;border-radius:23px;background:linear-gradient(120deg,#281a39,#17243b);margin-bottom:25px;position:relative;overflow:hidden}
+.hero:after{content:"XI";position:absolute;right:15px;top:-25px;font-size:150px;font-weight:1000;color:#ffffff08}
+.hero h1{font-size:clamp(27px,6vw,43px);margin:0 0 8px}
+.gradient{background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue),var(--cyan));background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin:0;font-size:13px}
+.section-title{font-size:18px;margin:28px 0 14px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.game{min-height:130px;border:1px solid var(--line);border-radius:18px;padding:17px;background:linear-gradient(145deg,#21182e,#171321);color:var(--text);text-align:left}
+.game:active{transform:scale(.98)}
+.game:hover{border-color:var(--purple)}
+.game-symbol{height:38px;font-size:27px;margin-bottom:10px}
+.game h3{margin:0 0 5px;font-size:15px}
+.game p{color:var(--muted);font-size:11px;margin:0}
+#gameArea{display:none;margin-top:25px;padding:20px;border:1px solid var(--line);background:linear-gradient(145deg,#21182e,#15111f);border-radius:22px}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.game-top h2{margin:0}
+.back{color:var(--muted);background:#ffffff0b;border:1px solid var(--line);padding:9px 13px;border-radius:10px}
+.table{min-height:190px;background:radial-gradient(ellipse,#185b4a,#103b35 65%,#102a29);border:5px solid #6b4935;outline:1px solid #d4a66a55;border-radius:100px;padding:25px 12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:15px;margin:15px 0;overflow:hidden}
+.table-label{font-size:10px;letter-spacing:2px;color:#d5e8d8}
+.controls{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:15px}
+.btn{padding:12px 19px;border:0;border-radius:12px;color:white;font-weight:750;background:linear-gradient(100deg,#9b54ed,#526dff)}
+.btn.secondary{background:#30253e;border:1px solid #59476d}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.result{text-align:center;min-height:25px;color:var(--gold);font-weight:700;margin:15px 0 5px}
+.stake{display:flex;justify-content:center;align-items:center;gap:10px;margin:15px;color:var(--muted);font-size:13px}
+.stake input{width:75px;padding:9px;background:#100b19;color:white;border:1px solid var(--line);border-radius:9px;text-align:center}
+.slot-machine{width:min(100%,420px);margin:auto;padding:19px;border-radius:24px;background:linear-gradient(145deg,#9d174e,#391333 45%,#160e25);border:3px solid #e5a4c7;box-shadow:0 15px 40px #0008,inset 0 0 25px #ff8fc522}
+.slot-heading{text-align:center;font-weight:1000;letter-spacing:4px;font-size:23px;margin-bottom:16px;color:#ffe4a8}
+.slot-window{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;background:#090711;border:4px solid #e5bd75;border-radius:15px}
+.reel{height:112px;background:linear-gradient(#fff,#e8e5ec);border-radius:9px;overflow:hidden;position:relative;color:#21152c}
+.reel-strip{display:flex;flex-direction:column;align-items:center;transform:translateY(0)}
+.reel-symbol{height:112px;width:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.reel-symbol svg{width:68px;height:68px}
+.slot-payline{text-align:center;color:#ffe2a3;font-size:10px;letter-spacing:2px;margin-top:10px}
+.slot-lever{display:block;margin:15px auto 0;padding:14px 30px;border-radius:50px;border:2px solid #ffe0a2;background:linear-gradient(100deg,#ff4d9c,#a832a5);color:white;font-weight:1000;letter-spacing:2px;box-shadow:0 5px 0 #631849}
+.slot-lever:disabled{opacity:.5}
+.slot-machine.win{animation:winGlow .7s ease-in-out 3}
+@keyframes winGlow{50%{box-shadow:0 0 35px #ffdc72,0 0 65px #ff4fa3}}
+.card-row{display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;min-height:112px}
+.playing-card{width:64px;height:91px;background:linear-gradient(145deg,#fff,#e9e6ed);border-radius:8px;color:#17121e;position:relative;box-shadow:0 5px 12px #0006;border:1px solid #c9c3d0;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;flex-shrink:0}
+.playing-card.red{color:#d52d55}
+.playing-card .corner{position:absolute;top:4px;left:5px;font-size:13px;line-height:13px;font-weight:bold;text-align:center}
+.playing-card .corner.bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}
+.playing-card .face{font-size:35px}
+.playing-card.back-card{background:repeating-linear-gradient(45deg,#342052,#342052 5px,#7650a1 5px,#7650a1 8px);border:3px solid #e8d8ff}
+.playing-card.back-card:after{content:"XI";color:#fff;font-weight:1000;font-size:20px;border:1px solid #ffffffaa;border-radius:5px;padding:8px}
+.playing-card.held{outline:3px solid var(--gold);transform:translateY(-7px)}
+.card-button{background:transparent;border:0;padding:3px;color:white}
+.card-button small{display:block;font-size:9px;color:var(--gold);margin-top:5px}
+.hand-area{width:100%;text-align:center;margin:7px 0}
+.hand-area strong{display:block;font-size:11px;letter-spacing:2px;margin-bottom:9px;color:#d8eee1}
+.notice{font-size:11px;color:var(--muted);text-align:center;line-height:1.6;margin-top:25px}
+footer{border-top:1px solid #ffffff12;padding:20px;text-align:center;color:#8c7e9b;font-size:10px;letter-spacing:1px}
+@media(min-width:700px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}.game{min-height:150px}}
+@media(max-width:360px){.playing-card{width:55px;height:82px}.playing-card .face{font-size:29px}.table{border-radius:35px}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div>
-    <div class="brand">XI <span>CASINO</span></div>
-    <div class="subtitle">THE DYNASTY CLUB</div>
-  </div>
-  <div class="balance">
-    <small>DYNASTY CHIPS</small>
-    <strong id="balance">1,000</strong>
-  </div>
+<div><div class="brand">XI <span>CASINO</span></div><div class="subtitle">THE DYNASTY CLUB</div></div>
+<div class="balance"><small>DYNASTY CHIPS</small><strong id="balance">1,000</strong></div>
 </header>
-
 <main>
-  <section class="hero">
-    <h1>Welcome to <span class="gradient">The Club.</span></h1>
-    <p>Your games. Your table. Your Dynasty.</p>
-  </section>
-
-  <h2 class="section-title">The Games</h2>
-
-  <section class="games" id="games">
-    <button class="game" onclick="openGame('slots')">
-      <div class="game-symbol">777</div>
-      <h3>Lucky Sevens</h3>
-      <p>Spin the reels.</p>
-    </button>
-
-    <button class="game" onclick="openGame('roulette')">
-      <div class="game-symbol">◉</div>
-      <h3>Roulette</h3>
-      <p>Choose your number.</p>
-    </button>
-
-    <button class="game" onclick="openGame('blackjack')">
-      <div class="game-symbol">♠</div>
-      <h3>Blackjack</h3>
-      <p>Beat the dealer.</p>
-    </button>
-
-    <button class="game" onclick="openGame('poker')">
-      <div class="game-symbol">♣</div>
-      <h3>Poker</h3>
-      <p>Texas Hold'em table.</p>
-    </button>
-
-    <button class="game" onclick="openGame('baccarat')">
-      <div class="game-symbol">♦</div>
-      <h3>Baccarat</h3>
-      <p>Player versus Banker.</p>
-    </button>
-
-    <button class="game" onclick="openGame('videopoker')">
-      <div class="game-symbol">♥</div>
-      <h3>Video Poker</h3>
-      <p>Choose cards to hold.</p>
-    </button>
-
-    <button class="game" onclick="openGame('craps')">
-      <div class="game-symbol">⚄</div>
-      <h3>Craps</h3>
-      <p>Roll the dice.</p>
-    </button>
-
-    <button class="game" onclick="openGame('wheel')">
-      <div class="game-symbol">✳</div>
-      <h3>Lucky Wheel</h3>
-      <p>Give it a spin.</p>
-    </button>
-  </section>
-
-  <section id="gameArea">
-    <div class="game-top">
-      <h2 id="gameTitle">Game</h2>
-      <button class="back" onclick="closeGame()">← Games</button>
-    </div>
-
-    <div id="gameContent"></div>
-    <div class="result" id="result"></div>
-    <div id="controls"></div>
-  </section>
-
-  <p class="notice">
-    XI Casino uses virtual Dynasty Chips only. Chips have no cash value.
-    No real-money deposits, purchases or withdrawals.
-  </p>
+<section class="hero"><h1>Welcome to <span class="gradient">The Club.</span></h1><p>Your games. Your table. Your Dynasty.</p></section>
+<h2 class="section-title">The Games</h2>
+<section class="games">
+<button class="game" onclick="openGame('slots')"><div class="game-symbol">777</div><h3>Lucky Sevens</h3><p>Spin the reels.</p></button>
+<button class="game" onclick="openGame('roulette')"><div class="game-symbol">◉</div><h3>Roulette</h3><p>Choose your number.</p></button>
+<button class="game" onclick="openGame('blackjack')"><div class="game-symbol">♠</div><h3>Blackjack</h3><p>Beat the dealer.</p></button>
+<button class="game" onclick="openGame('poker')"><div class="game-symbol">♣</div><h3>Poker</h3><p>Texas Hold'em table.</p></button>
+<button class="game" onclick="openGame('baccarat')"><div class="game-symbol">♦</div><h3>Baccarat</h3><p>Player versus Banker.</p></button>
+<button class="game" onclick="openGame('videopoker')"><div class="game-symbol">♥</div><h3>Video Poker</h3><p>Choose cards to hold.</p></button>
+<button class="game" onclick="openGame('craps')"><div class="game-symbol">⚄</div><h3>Craps</h3><p>Roll the dice.</p></button>
+<button class="game" onclick="openGame('wheel')"><div class="game-symbol">✳</div><h3>Lucky Wheel</h3><p>Give it a spin.</p></button>
+</section>
+<section id="gameArea">
+<div class="game-top"><h2 id="gameTitle">Game</h2><button class="back" onclick="closeGame()">← Games</button></div>
+<div id="gameContent"></div><div class="result" id="result"></div><div id="controls"></div>
+</section>
+<p class="notice">XI Casino uses virtual Dynasty Chips only. Chips have no cash value. No real-money deposits, purchases or withdrawals.</p>
 </main>
-
 <footer>© TOMAS SUTTON ENTERPRISES · 2026</footer>
 
 <script>
-let chips = Number(localStorage.getItem("xi_dynasty_chips")) || 1000;
-let currentGame = "";
-let spinning = false;
-let deck = [];
-let playerHand = [];
-let dealerHand = [];
-let held = [];
-let videoCards = [];
-let blackjackOver = false;
+/* CENTRAL CHIP BALANCE SYSTEM */
+const STORAGE_KEY="xi_dynasty_chips";
+let chips=loadBalance();
 
-const $ = id => document.getElementById(id);
-
-function updateBalance() {
-  $("balance").textContent = chips.toLocaleString();
-  localStorage.setItem("xi_dynasty_chips",chips);
+function loadBalance(){
+  const saved=localStorage.getItem(STORAGE_KEY);
+  if(saved===null)return 1000;
+  const parsed=Number(saved);
+  return Number.isFinite(parsed)&&parsed>=0?parsed:1000;
 }
 
-function changeChips(amount) {
-  chips += amount;
-  if(chips < 0) chips = 0;
-  updateBalance();
+function saveBalance(){
+  localStorage.setItem(STORAGE_KEY,String(chips));
+  renderBalance();
 }
 
-function betAmount() {
-  const value = Number($("bet")?.value || 10);
-  return Math.max(1,Math.min(100,value));
+function renderBalance(){
+  const display=document.getElementById("balance");
+  if(display)display.textContent=chips.toLocaleString("en-GB");
 }
 
-function stakeHTML() {
-  return `<div class="stake">Stake
-    <input id="bet" type="number" min="1" max="100" value="10">
-    <span>chips</span>
-  </div>`;
+function changeChips(amount){
+  amount=Number(amount);
+  if(!Number.isFinite(amount))return false;
+  chips=Math.max(0,chips+amount);
+  saveBalance();
+  return true;
 }
 
-function setResult(message) {
-  $("result").textContent = message;
+/* AWARD A WIN WITHOUT REPLACING THE EXISTING BALANCE */
+function awardChips(amount){
+  amount=Math.floor(Number(amount));
+  if(!Number.isFinite(amount)||amount<=0)return;
+  changeChips(amount);
+  setResult("You won "+amount.toLocaleString("en-GB")+" Dynasty Chips!");
 }
 
-function openGame(game) {
-  currentGame = game;
-  $("gameArea").style.display = "block";
-  $("gameArea").scrollIntoView({behavior:"smooth",block:"start"});
-  $("result").textContent = "";
-  $("controls").innerHTML = "";
-  $("gameContent").innerHTML = "";
-  const titles = {
-    slots:"Lucky Sevens",
-    roulette:"Roulette",
-    blackjack:"Blackjack",
-    poker:"Poker",
-    baccarat:"Baccarat",
-    videopoker:"Video Poker",
-    craps:"Craps",
-    wheel:"Lucky Wheel"
-  };
-  $("gameTitle").textContent = titles[game];
+let currentGame="",spinning=false,deck=[],playerHand=[],dealerHand=[],held=[],videoCards=[];
+const $=id=>document.getElementById(id);
 
-  if(game === "slots") slotHTML();
-  if(game === "roulette") rouletteHTML();
-  if(game === "blackjack") blackjackHTML();
-  if(game === "poker") pokerHTML();
-  if(game === "baccarat") baccaratHTML();
-  if(game === "videopoker") videoPokerHTML();
-  if(game === "craps") crapsHTML();
-  if(game === "wheel") wheelHTML();
+function betAmount(){
+  const input=$("bet");
+  const value=Number(input?.value||10);
+  return Math.max(1,Math.min(100,Math.floor(value)));
 }
-
-function closeGame() {
-  $("gameArea").style.display = "none";
-  currentGame = "";
-}
-
-/* LUCKY SEVENS SYMBOLS */
-
-const symbols = ["cherry","diamond","crown","bell","seven","star"];
-
-function symbolSVG(type) {
-  const art = {
-    cherry:`<circle cx="25" cy="48" r="15" fill="#e52f57"/><circle cx="48" cy="48" r="15" fill="#f04468"/><path d="M25 34 Q25 8 48 18 Q58 21 48 33" fill="none" stroke="#287b42" stroke-width="5"/><path d="M38 24 L42 8" stroke="#287b42" stroke-width="5"/>`,
-    diamond:`<path d="M36 5 L67 36 L36 67 L5 36 Z" fill="#51aaff" stroke="#2169bb" stroke-width="4"/><path d="M36 5 L36 67 L5 36 Z" fill="#b9eaff" opacity=".6"/>`,
-    crown:`<path d="M7 22 L23 37 L36 10 L49 37 L65 22 L59 60 L13 60 Z" fill="#f1bd48" stroke="#9e681c" stroke-width="4"/><path d="M13 51 H59" stroke="#fff0ad" stroke-width="4"/>`,
-    bell:`<path d="M17 48 Q18 15 36 15 Q54 15 55 48 L63 56 H9 Z" fill="#edc04f" stroke="#9d701e" stroke-width="4"/><circle cx="36" cy="62" r="6" fill="#bd7c26"/><path d="M29 13 Q36 4 43 13" stroke="#edc04f" stroke-width="5" fill="none"/>`,
-    seven:`<path d="M10 13 H64 L39 65 H19 L42 29 H10 Z" fill="#e5b947" stroke="#8f5a13" stroke-width="3"/>`,
-    star:`<path d="M36 4 L45 27 L69 28 L50 44 L57 68 L36 54 L15 68 L22 44 L3 28 L27 27 Z" fill="#f4ce63" stroke="#b17c28" stroke-width="3"/>`
-  };
-  return `<svg viewBox="0 0 72 72" aria-hidden="true">${art[type]}</svg>`;
-}
-
-function slotHTML() {
-  $("gameContent").innerHTML = `
-    ${stakeHTML()}
-    <div class="slot-machine" id="slotMachine">
-      <div class="slot-heading">LUCKY SEVENS</div>
-      <div class="slot-window">
-        ${[0,1,2].map(i=>`
-          <div class="reel">
-            <div class="reel-strip" id="reel${i}"></div>
-          </div>`).join("")}
-      </div>
-      <div class="slot-payline">★ · ★ · ★ &nbsp; WIN LINE &nbsp; ★ · ★ · ★</div>
-      <button class="slot-lever" id="spinButton" onclick="spinSlots()">SPIN</button>
-    </div>
-  `;
-  buildReels();
-}
-
-function buildReels() {
-  for(let i=0;i<3;i++) {
-    const strip = $("reel"+i);
-    strip.innerHTML = "";
-    for(let j=0;j<35;j++) {
-      const symbol = symbols[Math.floor(Math.random()*symbols.length)];
-      strip.innerHTML += `<div class="reel-symbol">${symbolSVG(symbol)}</div>`;
-    }
-    strip.style.transition = "none";
-    strip.style.transform = "translateY(0)";
-  }
-}
-
-function spinSlots() {
-  if(spinning) return;
-  const bet = betAmount();
-  if(chips < bet) {
-    setResult("Not enough Dynasty Chips.");
-    return;
-  }
-
-  spinning = true;
+function stakeHTML(){return `<div class="stake">Stake <input id="bet" type="number" min="1" max="100" value="10"><span>chips</span></div>`}
+function setResult(message){$("result").textContent=message}
+function payStake(){
+  const bet=betAmount();
+  if(chips<bet){setResult("Not enough Dynasty Chips.");return null}
   changeChips(-bet);
-  setResult("The reels are spinning...");
-  $("spinButton").disabled = true;
-  $("slotMachine").classList.remove("win");
-
-  const outcomes = Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);
-  const targetIndexes = [];
-
-  for(let i=0;i<3;i++) {
-    const strip = $("reel"+i);
-    const stopIndex = 24 + i;
-    targetIndexes.push(stopIndex);
-    const children = strip.children;
-    children[stopIndex].innerHTML = symbolSVG(outcomes[i]);
-
-    strip.style.transition = "none";
-    strip.style.transform = "translateY(0)";
-    strip.offsetHeight;
-
-    const distance = stopIndex * 112;
-    strip.style.transition = `transform ${1.8+i*.8}s cubic-bezier(.12,.7,.18,1)`;
-    strip.style.transform = `translateY(-${distance}px)`;
-  }
-
-  setTimeout(()=>{
-    let payout = 0;
-    if(outcomes[0]===outcomes[1] && outcomes[1]===outcomes[2]) {
-      payout = bet * (outcomes[0]==="seven" ? 10 : 5);
-    } else if(outcomes[0]===outcomes[1] || outcomes[1]===outcomes[2] || outcomes[0]===outcomes[2]) {
-      payout = bet * 2;
-    }
-
-    if(payout > 0) {
-      changeChips(payout);
-      setResult("WIN! You received "+payout+" Dynasty Chips.");
-      $("slotMachine").classList.add("win");
-    } else {
-      setResult("No win this time. Try another spin.");
-    }
-
-    spinning = false;
-    $("spinButton").disabled = false;
-  },3600);
+  return bet;
 }
 
-/* PLAYING CARD ENGINE */
+function openGame(game){
+  currentGame=game;
+  $("gameArea").style.display="block";
+  $("gameArea").scrollIntoView({behavior:"smooth",block:"start"});
+  $("result").textContent="";
+  $("controls").innerHTML="";
+  $("gameContent").innerHTML="";
+  const titles={slots:"Lucky Sevens",roulette:"Roulette",blackjack:"Blackjack",poker:"Poker",baccarat:"Baccarat",videopoker:"Video Poker",craps:"Craps",wheel:"Lucky Wheel"};
+  $("gameTitle").textContent=titles[game];
+  if(game==="slots")slotHTML();
+  if(game==="roulette")rouletteHTML();
+  if(game==="blackjack")blackjackHTML();
+  if(game==="poker")pokerHTML();
+  if(game==="baccarat")baccaratHTML();
+  if(game==="videopoker")videoPokerHTML();
+  if(game==="craps")crapsHTML();
+  if(game==="wheel")wheelHTML();
+}
+function closeGame(){$("gameArea").style.display="none";currentGame=""}
 
-const suits = ["♠","♥","♦","♣"];
-const ranks = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-
-function newDeck() {
-  deck = [];
-  for(const suit of suits) {
-    for(const rank of ranks) deck.push({suit,rank});
-  }
-  for(let i=deck.length-1;i>0;i--) {
-    const j=Math.floor(Math.random()*(i+1));
-    [deck[i],deck[j]]=[deck[j],deck[i]];
-  }
+/* LUCKY SEVENS */
+const symbols=["cherry","diamond","crown","bell","seven","star"];
+function symbolSVG(type){
+ const art={
+ cherry:`<circle cx="25" cy="48" r="15" fill="#e52f57"/><circle cx="48" cy="48" r="15" fill="#f04468"/><path d="M25 34 Q25 8 48 18 Q58 21 48 33" fill="none" stroke="#287b42" stroke-width="5"/><path d="M38 24 L42 8" stroke="#287b42" stroke-width="5"/>`,
+ diamond:`<path d="M36 5 L67 36 L36 67 L5 36 Z" fill="#51aaff" stroke="#2169bb" stroke-width="4"/><path d="M36 5 L36 67 L5 36 Z" fill="#b9eaff" opacity=".6"/>`,
+ crown:`<path d="M7 22 L23 37 L36 10 L49 37 L65 22 L59 60 L13 60 Z" fill="#f1bd48" stroke="#9e681c" stroke-width="4"/>`,
+ bell:`<path d="M17 48 Q18 15 36 15 Q54 15 55 48 L63 56 H9 Z" fill="#edc04f" stroke="#9d701e" stroke-width="4"/><circle cx="36" cy="62" r="6" fill="#bd7c26"/>`,
+ seven:`<path d="M10 13 H64 L39 65 H19 L42 29 H10 Z" fill="#e5b947" stroke="#8f5a13" stroke-width="3"/>`,
+ star:`<path d="M36 4 L45 27 L69 28 L50 44 L57 68 L36 54 L15 68 L22 44 L3 28 L27 27 Z" fill="#f4ce63" stroke="#b17c28" stroke-width="3"/>`
+ };
+ return `<svg viewBox="0 0 72 72">${art[type]}</svg>`;
+}
+function slotHTML(){
+ $("gameContent").innerHTML=`${stakeHTML()}<div class="slot-machine" id="slotMachine"><div class="slot-heading">LUCKY SEVENS</div><div class="slot-window">${[0,1,2].map(i=>`<div class="reel"><div class="reel-strip" id="reel${i}"></div></div>`).join("")}</div><div class="slot-payline">★ · ★ · ★ &nbsp; WIN LINE &nbsp; ★ · ★ · ★</div><button class="slot-lever" id="spinButton" onclick="spinSlots()">SPIN</button></div>`;
+ buildReels();
+}
+function buildReels(){
+ for(let i=0;i<3;i++){
+  const strip=$("reel"+i);strip.innerHTML="";
+  for(let j=0;j<35;j++)strip.innerHTML+=`<div class="reel-symbol">${symbolSVG(symbols[Math.floor(Math.random()*symbols.length)])}</div>`;
+  strip.style.transition="none";strip.style.transform="translateY(0)";
+ }
+}
+function spinSlots(){
+ if(spinning)return;
+ const bet=betAmount();
+ if(chips<bet){setResult("Not enough Dynasty Chips.");return}
+ spinning=true;changeChips(-bet);setResult("The reels are spinning...");
+ $("spinButton").disabled=true;$("slotMachine").classList.remove("win");
+ const outcomes=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);
+ for(let i=0;i<3;i++){
+  const strip=$("reel"+i),stopIndex=24+i;
+  strip.children[stopIndex].innerHTML=symbolSVG(outcomes[i]);
+  strip.style.transition="none";strip.style.transform="translateY(0)";strip.offsetHeight;
+  strip.style.transition=`transform ${1.8+i*.8}s cubic-bezier(.12,.7,.18,1)`;
+  strip.style.transform=`translateY(-${stopIndex*112}px)`;
+ }
+ setTimeout(()=>{
+  let payout=0;
+  if(outcomes[0]===outcomes[1]&&outcomes[1]===outcomes[2])payout=bet*(outcomes[0]==="seven"?10:5);
+  else if(outcomes[0]===outcomes[1]||outcomes[1]===outcomes[2]||outcomes[0]===outcomes[2])payout=bet*2;
+  if(payout>0){awardChips(payout);$("slotMachine").classList.add("win")}
+  else setResult("No win this time. Try another spin.");
+  spinning=false;$("spinButton").disabled=false;
+ },3600);
 }
 
-function drawCard() {
-  if(deck.length===0) newDeck();
-  return deck.pop();
+/* PLAYING CARDS */
+const suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+function newDeck(){
+ deck=[];
+ for(const suit of suits)for(const rank of ranks)deck.push({suit,rank});
+ for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
 }
-
-function cardHTML(card,extra="") {
-  const red = card.suit==="♥" || card.suit==="♦";
-  return `<div class="playing-card ${red?"red":""} ${extra}">
-    <div class="corner">${card.rank}<br>${card.suit}</div>
-    <div class="face">${card.suit}</div>
-    <div class="corner bottom">${card.rank}<br>${card.suit}</div>
-  </div>`;
+function drawCard(){if(!deck.length)newDeck();return deck.pop()}
+function cardHTML(card,extra=""){
+ const red=card.suit==="♥"||card.suit==="♦";
+ return `<div class="playing-card ${red?"red":""} ${extra}"><div class="corner">${card.rank}<br>${card.suit}</div><div class="face">${card.suit}</div><div class="corner bottom">${card.rank}<br>${card.suit}</div></div>`;
 }
-
-function backCardHTML() {
-  return `<div class="playing-card back-card"></div>`;
-}
-
-function handHTML(cards) {
-  return `<div class="card-row">${cards.map(c=>cardHTML(c)).join("")}</div>`;
-}
-
-function cardValue(card) {
-  if(card.rank==="A") return 11;
-  if(["K","Q","J"].includes(card.rank)) return 10;
-  return Number(card.rank);
-}
+function backCardHTML(){return `<div class="playing-card back-card"></div>`}
+function handHTML(cards){return `<div class="card-row">${cards.map(c=>cardHTML(c)).join("")}</div>`}
+function cardValue(c){if(c.rank==="A")return 11;if(["K","Q","J"].includes(c.rank))return 10;return Number(c.rank)}
 
 /* BLACKJACK */
-
-function handTotal(hand) {
-  let total = hand.reduce((sum,c)=>sum+cardValue(c),0);
-  let aces = hand.filter(c=>c.rank==="A").length;
-  while(total>21 && aces>0) {
-    total-=10;
-    aces--;
-  }
-  return total;
+function handTotal(hand){
+ let total=hand.reduce((s,c)=>s+cardValue(c),0),aces=hand.filter(c=>c.rank==="A").length;
+ while(total>21&&aces>0){total-=10;aces--}
+ return total;
 }
-
-function blackjackHTML() {
-  newDeck();
-  playerHand=[drawCard(),drawCard()];
-  dealerHand=[drawCard(),drawCard()];
-  blackjackOver=false;
-  $("gameContent").innerHTML = `
-    ${stakeHTML()}
-    <div class="table">
-      <div class="hand-area"><strong>DEALER</strong><div id="dealerCards"></div></div>
-      <div class="hand-area"><strong>YOUR HAND</strong><div id="playerCards"></div></div>
-    </div>
-  `;
-  renderBlackjack(true);
-  $("controls").innerHTML = `
-    <button class="btn" onclick="blackjackHit()">HIT</button>
-    <button class="btn secondary" onclick="blackjackStand()">STAND</button>
-    <button class="btn secondary" onclick="openGame('blackjack')">NEW HAND</button>
-  `;
+let blackjackOver=false;
+function blackjackHTML(){
+ newDeck();playerHand=[drawCard(),drawCard()];dealerHand=[drawCard(),drawCard()];blackjackOver=false;
+ $("gameContent").innerHTML=`${stakeHTML()}<div class="table"><div class="hand-area"><strong>DEALER</strong><div id="dealerCards"></div></div><div class="hand-area"><strong>YOUR HAND</strong><div id="playerCards"></div></div></div>`;
+ renderBlackjack(true);
+ $("controls").innerHTML=`<button class="btn" onclick="blackjackHit()">HIT</button><button class="btn secondary" onclick="blackjackStand()">STAND</button><button class="btn secondary" onclick="openGame('blackjack')">NEW HAND</button>`;
 }
-
-function renderBlackjack(hideDealer) {
-  $("playerCards").innerHTML=handHTML(playerHand);
-  $("dealerCards").innerHTML=hideDealer
-    ? `<div class="card-row">${cardHTML(dealerHand[0])}${backCardHTML()}</div>`
-    : handHTML(dealerHand);
+function renderBlackjack(hide){
+ $("playerCards").innerHTML=handHTML(playerHand);
+ $("dealerCards").innerHTML=hide?`<div class="card-row">${cardHTML(dealerHand[0])}${backCardHTML()}</div>`:handHTML(dealerHand);
 }
-
-function blackjackHit() {
-  if(blackjackOver) return;
-  playerHand.push(drawCard());
-  renderBlackjack(true);
-  if(handTotal(playerHand)>21) {
-    blackjackOver=true;
-    renderBlackjack(false);
-    setResult("Bust! Your hand is over 21.");
-  }
+function blackjackHit(){
+ if(blackjackOver)return;
+ playerHand.push(drawCard());renderBlackjack(true);
+ if(handTotal(playerHand)>21){blackjackOver=true;renderBlackjack(false);setResult("Bust! Your hand is over 21.");}
 }
-
-function blackjackStand() {
-  if(blackjackOver) return;
-  blackjackOver=true;
-  while(handTotal(dealerHand)<17) dealerHand.push(drawCard());
-  renderBlackjack(false);
-  const p=handTotal(playerHand), d=handTotal(dealerHand);
-  if(p>21) setResult("Bust! Dealer wins.");
-  else if(d>21 || p>d) setResult("You win!");
-  else if(p===d) setResult("It's a draw.");
-  else setResult("Dealer wins.");
+function blackjackStand(){
+ if(blackjackOver)return;
+ blackjackOver=true;
+ while(handTotal(dealerHand)<17)dealerHand.push(drawCard());
+ renderBlackjack(false);
+ const p=handTotal(playerHand),d=handTotal(dealerHand);
+ if(p>21)setResult("Bust! Dealer wins.");
+ else if(d>21||p>d)setResult("You win!");
+ else if(p===d)setResult("It's a draw.");
+ else setResult("Dealer wins.");
 }
 
 /* POKER */
-
-function pokerHTML() {
-  newDeck();
-  const player=Array.from({length:5},drawCard);
-  const community=Array.from({length:5},drawCard);
-  $("gameContent").innerHTML = `
-    ${stakeHTML()}
-    <div class="table">
-      <div class="hand-area"><strong>COMMUNITY CARDS</strong>${handHTML(community)}</div>
-      <div class="hand-area"><strong>YOUR FIVE-CARD HAND</strong>${handHTML(player)}</div>
-    </div>
-    <p class="notice">A visual five-card poker demo. The community cards are displayed separately.</p>
-  `;
-  $("controls").innerHTML = `<button class="btn" onclick="openGame('poker')">DEAL NEW HAND</button>`;
-  setResult(pokerHandName(player));
+function pokerHandName(hand){
+ const counts={};hand.forEach(c=>counts[c.rank]=(counts[c.rank]||0)+1);
+ const v=Object.values(counts).sort((a,b)=>b-a);
+ if(v[0]===4)return "Four of a kind";
+ if(v[0]===3&&v[1]===2)return "Full house";
+ if(v[0]===3)return "Three of a kind";
+ if(v[0]===2&&v[1]===2)return "Two pair";
+ if(v[0]===2)return "One pair";
+ return "High card";
 }
-
-function pokerHandName(hand) {
-  const counts={};
-  hand.forEach(c=>counts[c.rank]=(counts[c.rank]||0)+1);
-  const values=Object.values(counts).sort((a,b)=>b-a);
-  if(values[0]===4) return "Four of a kind";
-  if(values[0]===3 && values[1]===2) return "Full house";
-  if(values[0]===3) return "Three of a kind";
-  if(values[0]===2 && values[1]===2) return "Two pair";
-  if(values[0]===2) return "One pair";
-  return "High card";
+function pokerHTML(){
+ newDeck();const player=Array.from({length:5},()=>drawCard()),community=Array.from({length:5},()=>drawCard());
+ $("gameContent").innerHTML=`${stakeHTML()}<div class="table"><div class="hand-area"><strong>COMMUNITY CARDS</strong>${handHTML(community)}</div><div class="hand-area"><strong>YOUR FIVE-CARD HAND</strong>${handHTML(player)}</div></div><p class="notice">Visual five-card poker demo. Community cards are displayed separately.</p>`;
+ $("controls").innerHTML=`<button class="btn" onclick="openGame('poker')">DEAL NEW HAND</button>`;
+ setResult(pokerHandName(player));
 }
 
 /* BACCARAT */
-
-function baccaratHTML() {
-  newDeck();
-  const player=[drawCard(),drawCard()];
-  const banker=[drawCard(),drawCard()];
-  const score=hand=>hand.reduce((sum,c)=>sum+(c.rank==="A"?1:["10","J","Q","K"].includes(c.rank)?0:Number(c.rank)),0)%10;
-  const ps=score(player), bs=score(banker);
-
-  $("gameContent").innerHTML=`
-    ${stakeHTML()}
-    <div class="table">
-      <div class="hand-area"><strong>BANKER · ${bs}</strong>${handHTML(banker)}</div>
-      <div class="hand-area"><strong>PLAYER · ${ps}</strong>${handHTML(player)}</div>
-    </div>
-  `;
-  $("controls").innerHTML=`<button class="btn" onclick="openGame('baccarat')">DEAL AGAIN</button>`;
-  setResult(ps>bs?"Player wins":bs>ps?"Banker wins":"Tie game");
+function baccaratHTML(){
+ newDeck();const player=[drawCard(),drawCard()],banker=[drawCard(),drawCard()];
+ const score=h=>h.reduce((s,c)=>s+(c.rank==="A"?1:["10","J","Q","K"].includes(c.rank)?0:Number(c.rank)),0)%10;
+ const ps=score(player),bs=score(banker);
+ $("gameContent").innerHTML=`${stakeHTML()}<div class="table"><div class="hand-area"><strong>BANKER · ${bs}</strong>${handHTML(banker)}</div><div class="hand-area"><strong>PLAYER · ${ps}</strong>${handHTML(player)}</div></div>`;
+ $("controls").innerHTML=`<button class="btn" onclick="openGame('baccarat')">DEAL AGAIN</button>`;
+ setResult(ps>bs?"Player wins":bs>ps?"Banker wins":"Tie game");
 }
 
 /* VIDEO POKER */
-
-function videoPokerHTML() {
-  newDeck();
-  videoCards=Array.from({length:5},drawCard);
-  held=[false,false,false,false,false];
-  renderVideoPoker();
+function videoPokerHTML(){
+ newDeck();videoCards=Array.from({length:5},()=>drawCard());held=[false,false,false,false,false];renderVideoPoker();
 }
-
-function renderVideoPoker() {
-  $("gameContent").innerHTML=`
-    ${stakeHTML()}
-    <div class="table">
-      <div class="table-label">YOUR FIVE CARDS</div>
-      <div class="card-row">
-        ${videoCards.map((c,i)=>`
-          <button class="card-button" onclick="toggleHold(${i})">
-            ${cardHTML(c,held[i]?"held":"")}
-            <small>${held[i]?"HELD":"HOLD"}</small>
-          </button>`).join("")}
-      </div>
-    </div>
-    <p class="notice">Tap the cards you want to keep, then draw replacements.</p>
-  `;
-  $("controls").innerHTML=`
-    <button class="btn" onclick="drawVideoPoker()">DRAW</button>
-    <button class="btn secondary" onclick="openGame('videopoker')">NEW HAND</button>
-  `;
+function renderVideoPoker(){
+ $("gameContent").innerHTML=`${stakeHTML()}<div class="table"><div class="table-label">YOUR FIVE CARDS</div><div class="card-row">${videoCards.map((c,i)=>`<button class="card-button" onclick="toggleHold(${i})">${cardHTML(c,held[i]?"held":"")}<small>${held[i]?"HELD":"HOLD"}</small></button>`).join("")}</div></div><p class="notice">Tap cards to hold, then draw replacements.</p>`;
+ $("controls").innerHTML=`<button class="btn" onclick="drawVideoPoker()">DRAW</button><button class="btn secondary" onclick="openGame('videopoker')">NEW HAND</button>`;
 }
-
-function toggleHold(index) {
-  held[index]=!held[index];
-  renderVideoPoker();
-}
-
-function drawVideoPoker() {
-  for(let i=0;i<5;i++) {
-    if(!held[i]) videoCards[i]=drawCard();
-  }
-  const hand=videoCards;
-  setResult(pokerHandName(hand));
-  held=[true,true,true,true,true];
-  renderVideoPoker();
+function toggleHold(i){held[i]=!held[i];renderVideoPoker()}
+function drawVideoPoker(){
+ for(let i=0;i<5;i++)if(!held[i])videoCards[i]=drawCard();
+ setResult(pokerHandName(videoCards));held=[true,true,true,true,true];renderVideoPoker();
 }
 
 /* ROULETTE */
-
-function rouletteHTML() {
-  $("gameContent").innerHTML=`
-    ${stakeHTML()}
-    <div class="table">
-      <div style="font-size:45px">◉</div>
-      <div class="table-label">EUROPEAN ROULETTE · 0–36</div>
-      <input id="rouletteNumber" type="number" min="0" max="36" value="7"
-        style="width:85px;padding:12px;border-radius:10px;text-align:center">
-      <div class="table-label">PICK A NUMBER</div>
-    </div>
-  `;
-  $("controls").innerHTML=`<button class="btn" onclick="spinRoulette()">SPIN WHEEL</button>`;
+function rouletteHTML(){
+ $("gameContent").innerHTML=`${stakeHTML()}<div class="table"><div style="font-size:45px">◉</div><div class="table-label">EUROPEAN ROULETTE · 0–36</div><input id="rouletteNumber" type="number" min="0" max="36" value="7" style="width:85px;padding:12px;border-radius:10px;text-align:center"><div class="table-label">PICK A NUMBER</div></div>`;
+ $("controls").innerHTML=`<button class="btn" onclick="spinRoulette()">SPIN WHEEL</button>`;
 }
-
-function spinRoulette() {
-  const bet=betAmount();
-  if(chips<bet) return setResult("Not enough chips.");
-  const chosen=Number($("rouletteNumber").value);
-  if(chosen<0||chosen>36||!Number.isInteger(chosen)) return setResult("Choose a number from 0 to 36.");
-  changeChips(-bet);
-  const result=Math.floor(Math.random()*37);
-  setResult("The wheel landed on "+result+". "+(result===chosen?"You win!":"No win this time."));
-  if(result===chosen) changeChips(bet*36);
+function spinRoulette(){
+ const bet=payStake();if(bet===null)return;
+ const chosen=Number($("rouletteNumber").value);
+ if(chosen<0||chosen>36||!Number.isInteger(chosen)){changeChips(bet);return setResult("Choose a number from 0 to 36.");}
+ const result=Math.floor(Math.random()*37);
+ if(result===chosen)awardChips(bet*36);
+ else setResult("The wheel landed on "+result+". No win this time.");
 }
 
 /* CRAPS */
-
-function crapsHTML() {
-  $("gameContent").innerHTML=`
-    ${stakeHTML()}
-    <div class="table">
-      <div style="font-size:44px" id="diceDisplay">⚄ ⚄</div>
-      <div class="table-label">ROLL THE DICE</div>
-    </div>
-  `;
-  $("controls").innerHTML=`<button class="btn" onclick="rollDice()">ROLL DICE</button>`;
+function crapsHTML(){
+ $("gameContent").innerHTML=`${stakeHTML()}<div class="table"><div style="font-size:44px" id="diceDisplay">⚄ ⚄</div><div class="table-label">ROLL THE DICE</div></div>`;
+ $("controls").innerHTML=`<button class="btn" onclick="rollDice()">ROLL DICE</button>`;
 }
-
-function rollDice() {
-  const bet=betAmount();
-  if(chips<bet) return setResult("Not enough chips.");
-  changeChips(-bet);
-  const a=Math.ceil(Math.random()*6);
-  const b=Math.ceil(Math.random()*6);
-  $("diceDisplay").textContent=a+"  ⚄  "+b;
-  const total=a+b;
-  if(total===7||total===11) {
-    changeChips(bet*2);
-    setResult("You rolled "+total+". WIN!");
-  } else if(total===2||total===3||total===12) {
-    setResult("You rolled "+total+". No win.");
-  } else {
-    setResult("You rolled "+total+". Roll again.");
-  }
+function rollDice(){
+ const bet=payStake();if(bet===null)return;
+ const a=Math.ceil(Math.random()*6),b=Math.ceil(Math.random()*6),total=a+b;
+ $("diceDisplay").textContent=a+" ⚄ "+b;
+ if(total===7||total===11)awardChips(bet*2);
+ else setResult("You rolled "+total+". No win this round.");
 }
 
 /* LUCKY WHEEL */
-
-function wheelHTML() {
-  $("gameContent").innerHTML=`
-    ${stakeHTML()}
-    <div class="table">
-      <div id="wheelDisplay" style="font-size:75px;transition:transform 3s">◉</div>
-      <div class="table-label">THE LUCKY WHEEL</div>
-    </div>
-  `;
-  $("controls").innerHTML=`<button class="btn" onclick="spinWheel()">SPIN WHEEL</button>`;
+function wheelHTML(){
+ $("gameContent").innerHTML=`${stakeHTML()}<div class="table"><div id="wheelDisplay" style="font-size:75px;transition:transform 3s">◉</div><div class="table-label">THE LUCKY WHEEL</div></div>`;
+ $("controls").innerHTML=`<button class="btn" id="wheelButton" onclick="spinWheel()">SPIN WHEEL</button>`;
+}
+let wheelSpinning=false;
+function spinWheel(){
+ if(wheelSpinning)return;
+ const bet=betAmount();if(chips<bet)return setResult("Not enough Dynasty Chips.");
+ changeChips(-bet);wheelSpinning=true;$("wheelButton").disabled=true;
+ const wheel=$("wheelDisplay");wheel.style.transform="rotate(1800deg)";
+ setTimeout(()=>{
+  wheel.style.transform="rotate(0deg)";
+  const prize=[0,1,2,3,5,10][Math.floor(Math.random()*6)];
+  if(prize>0)awardChips(bet*prize);
+  else setResult("No prize this time.");
+  wheelSpinning=false;$("wheelButton").disabled=false;
+ },3000);
 }
 
-function spinWheel() {
-  const bet=betAmount();
-  if(chips<bet) return setResult("Not enough chips.");
-  changeChips(-bet);
-  const wheel=$("wheelDisplay");
-  wheel.style.transform="rotate(1800deg)";
-  setTimeout(()=>{
-    wheel.style.transform="rotate(0deg)";
-    const prizes=[0,1,2,3,5,10];
-    const prize=prizes[Math.floor(Math.random()*prizes.length)];
-    if(prize>0) {
-      const winnings=bet*prize;
-      changeChips(winnings);
-      setResult("The wheel landed on "+prize+"x. You won "+winnings+" chips!");
-    } else {
-      setResult("No prize this time.");
-    }
-  },3000);
-}
-
-updateBalance();
+renderBalance();
 </script>
-
 </body>
 </html>
