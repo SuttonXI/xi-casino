@@ -298,7 +298,8 @@ main{padding:27px 14px 40px}
 "use strict";
 const STARTING_CHIPS=10000;
 let saved=Number(localStorage.getItem("xi_casino_chips"));
-let balance=Number.isFinite(saved)&&saved>=0?saved:STARTING_CHIPS;
+let balance=Number.isFinite(saved)&&saved>0?saved:STARTING_CHIPS;
+if(balance===STARTING_CHIPS)localStorage.setItem("xi_casino_chips",String(STARTING_CHIPS));
 const balanceEl=document.getElementById("balance");
 const grid=document.getElementById("gamesGrid");
 const panel=document.getElementById("gamePanel");
