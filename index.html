@@ -1,108 +1,195 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#170605">
-<title>XI Casino — Dynasty Chips</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10090b">
+<title>XI CASINO — Play. Win. Repeat.</title>
 <style>
-:root{--bg:#100504;--panel:#1b0908;--panel2:#250b09;--red:#8f1518;--red2:#c1262b;--gold:#d7b36b;--gold2:#f1d99d;--muted:#b9a99a;--line:#63351f;--white:#fff8ec}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#651012 0,#220908 40%,var(--bg) 76%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-button{font:inherit;cursor:pointer}.shell{max-width:1200px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:8px 0 18px}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:Georgia,serif;font-size:21px;font-weight:bold;box-shadow:0 0 22px #b7833433}.brand small{display:block;color:var(--muted);letter-spacing:3px;font-size:9px;margin-top:3px}.brand strong{font-family:Georgia,serif;letter-spacing:2px;font-size:18px}.balance{border:1px solid #9d713b;background:#1a0807;padding:10px 16px;border-radius:12px;text-align:right;min-width:150px}.balance small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.5px}.balance b{color:var(--gold2);font: bold 22px Georgia,serif}.hero{text-align:center;padding:38px 10px 28px}.eyebrow{color:var(--gold);letter-spacing:5px;font-size:11px}.hero h1{font:clamp(42px,8vw,76px)/.98 Georgia,serif;color:var(--gold2);letter-spacing:3px;margin:12px 0;text-shadow:0 5px 30px #d49b4633}.hero p{color:var(--muted);letter-spacing:2px;font-size:11px}.hero .welcome{display:inline-block;margin-top:16px;border:1px solid #8c642e;border-radius:12px;padding:13px 24px;background:linear-gradient(120deg,#210908,#390d0c);min-width:230px}.welcome b{display:block;font:28px Georgia,serif;color:var(--gold2);margin-top:4px}.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 25px}.nav button,.btn{border:1px solid #8a5e2e;background:linear-gradient(#4a1110,#260807);color:var(--gold2);border-radius:9px;padding:11px 17px;font-weight:700;letter-spacing:.5px}.nav button.active,.btn.primary{background:linear-gradient(#b3272a,#701215);border-color:var(--gold);color:#fff8e8}.nav button:hover,.btn:hover{filter:brightness(1.15)}.games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.game{border:1px solid #89572b;border-radius:13px;overflow:hidden;background:linear-gradient(150deg,#3b0e0c,#170605);min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;box-shadow:0 12px 35px #0005}.game .symbol{font-size:43px;margin-bottom:12px;filter:drop-shadow(0 5px 10px #000)}.game h2{font:24px Georgia,serif;color:var(--gold2);margin:0 0 7px}.game p{font-size:12px;color:var(--muted);margin:0 0 15px}.section-title{font:25px Georgia,serif;color:var(--gold2);margin:30px 0 13px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{border:1px solid var(--line);border-radius:12px;background:#170706;padding:18px}.panel h3{font:20px Georgia,serif;color:var(--gold2);margin:0 0 12px}.panel p,.muted{color:var(--muted);font-size:13px;line-height:1.55}.game-view{display:none;max-width:760px;margin:24px auto}.game-view.show{display:block}.home-view.hide{display:none}.game-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.game-head h2{font:30px Georgia,serif;color:var(--gold2);margin:0}.tabletop{background:radial-gradient(ellipse,#17613c,#07321f 70%);border:7px solid #5b321a;border-radius:28px;padding:26px;text-align:center;box-shadow:inset 0 0 30px #0008,0 15px 35px #0006}.redfelt{background:radial-gradient(ellipse,#7f1519,#35090b 75%)}.roulette-number{font:52px Georgia,serif;color:var(--gold2);margin:12px}.slots{display:flex;justify-content:center;gap:10px;margin:22px auto}.reel{width:82px;height:90px;display:grid;place-items:center;background:#f3e7cf;color:#25100b;border:4px solid var(--gold);border-radius:10px;font-size:48px;box-shadow:inset 0 0 12px #0004}.cards{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px}.playing-card{background:#fff9ed;color:#18100d;border-radius:9px;width:66px;height:94px;display:flex;align-items:center;justify-content:center;font:28px Georgia,serif;box-shadow:0 5px 12px #0005}.playing-card.red{color:#b51e25}.controls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:17px}.controls input{width:120px;background:#100706;color:white;border:1px solid #986a37;border-radius:8px;padding:11px}.result{min-height:25px;color:var(--gold2);font-weight:700;margin-top:14px}.foot{text-align:center;color:#806c5c;font-size:10px;letter-spacing:1px;padding:30px 10px 18px}.notice{font-size:11px;color:#a99583;text-align:center;margin-top:15px}.hidden{display:none!important}
-@media(max-width:760px){.shell{padding:14px}.games{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.game{min-height:175px}.top{align-items:flex-start}.brand strong{font-size:15px}.balance{min-width:125px;padding:8px 10px}.balance b{font-size:19px}.hero{padding-top:30px}.nav button{padding:9px 12px;font-size:12px}}
-@media(max-width:390px){.games{gap:9px}.game{padding:14px}.game h2{font-size:20px}.game .symbol{font-size:36px}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap');
+
+:root {
+  --bg:#10090b;
+  --panel:#1b1013;
+  --panel2:#241418;
+  --red:#a91e35;
+  --red2:#e13b51;
+  --gold:#c9a45e;
+  --text:#f8f1e9;
+  --muted:#a99998;
+  --line:#382126;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#130b0e;position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;letter-spacing:3px}
+.logo span{color:var(--gold)}
+.balance{background:var(--panel2);border:1px solid #68462d;padding:10px 16px;border-radius:30px;color:var(--gold);font-weight:800;font-size:14px}
+nav{display:flex;gap:10px;padding:18px 6%;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav button{white-space:nowrap;background:transparent;border:0;color:var(--muted);padding:9px 15px;border-radius:8px;font-weight:700}
+nav button.active,nav button:hover{background:var(--red);color:white}
+main{max-width:1150px;margin:auto;padding:35px 6% 70px}
+.hero{background:linear-gradient(115deg,#38121c,#170b10 65%,#29151a);border:1px solid #54232d;border-radius:18px;padding:45px 35px;margin-bottom:35px;position:relative;overflow:hidden}
+.hero:after{content:'XI';position:absolute;right:35px;top:-45px;font-family:Georgia;font-size:230px;color:#ffffff08;font-weight:bold}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:3px;margin-bottom:12px}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,7vw,64px);line-height:1.05;margin-bottom:14px}
+.hero p{color:#c8b8b5;max-width:430px;line-height:1.7;font-size:14px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:30px;margin:32px 0 18px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.game{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.2s}
+.game:hover{transform:translateY(-3px);border-color:var(--gold)}
+.game-art{height:150px;display:grid;place-items:center;font-size:65px;background:radial-gradient(circle,#52202b,#1b1013 70%)}
+.game-info{padding:17px}
+.game-info h3{font-size:17px;margin-bottom:5px}
+.game-info p{font-size:12px;color:var(--muted);margin-bottom:16px}
+.gold-btn,.red-btn{border:0;border-radius:8px;padding:12px 18px;font-weight:800;width:100%;color:white;background:linear-gradient(110deg,#a51b33,#d63b4f)}
+.gold-btn{background:linear-gradient(110deg,#a67b39,#e1bd78);color:#1b1013}
+.game-page{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:25px;margin-top:10px}
+.game-page h2{font-family:'Cormorant Garamond',serif;font-size:34px;margin-bottom:8px}
+.game-page>p{color:var(--muted);font-size:13px;margin-bottom:24px}
+.play-area{background:#130d0f;border:1px solid var(--line);border-radius:12px;padding:25px;text-align:center;margin:18px 0}
+.result{font-size:55px;font-weight:800;color:var(--gold);padding:15px}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.controls button{width:auto;min-width:105px}
+input,select{background:#10090b;color:white;border:1px solid #68404a;border-radius:8px;padding:12px;width:100%;margin:10px 0}
+label{display:block;text-align:left;font-size:12px;color:var(--muted);margin-top:10px}
+.back{background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 15px;border-radius:8px;margin-bottom:20px}
+.message{color:var(--gold);font-size:14px;min-height:24px;margin-top:14px;font-weight:700}
+.hidden{display:none!important}
+footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted);font-size:11px;letter-spacing:1px}
+@media(max-width:700px){.games{grid-template-columns:repeat(2,1fr)}.hero{padding:32px 22px}.game-art{height:115px;font-size:48px}header{padding:0 5%}}
+@media(max-width:420px){.games{grid-template-columns:1fr}.game-art{height:130px}}
 </style>
 </head>
 <body>
-<div class="shell">
-<header class="top">
-  <div class="brand"><div class="mark">XI</div><div><strong>SUTTON XI</strong><small>INDEPENDENT BRAND</small></div></div>
-  <div class="balance"><small>DYNASTY CHIPS · DC</small><b id="balance">10,000</b></div>
+<header>
+  <div class="logo">XI <span>CASINO</span></div>
+  <div class="balance">◈ <span id="balance">1000</span> DC</div>
 </header>
-
-<main id="home" class="home-view">
-  <section class="hero">
-    <div class="eyebrow">WELCOME TO THE HOUSE</div>
-    <h1>XI CASINO</h1>
-    <p>THE VIRTUAL GAMING EXPERIENCE</p>
-    <div class="welcome"><span class="muted">YOUR DYNASTY CHIP BALANCE</span><b><span id="heroBalance">10,000</span> DC</b></div>
-  </section>
-  <nav class="nav">
-    <button class="active" data-tab="games">Games</button><button data-tab="rewards">Daily reward</button><button data-tab="leaderboard">Leaderboard</button>
-  </nav>
-  <section id="gamesTab">
-    <div class="games">
-      <article class="game"><div class="symbol">🎡</div><h2>Roulette</h2><p>Pick a number or colour.</p><button class="btn" onclick="openGame('roulette')">PLAY NOW</button></article>
-      <article class="game"><div class="symbol">🎰</div><h2>Slots</h2><p>Spin the reels for a match.</p><button class="btn" onclick="openGame('slots')">PLAY NOW</button></article>
-      <article class="game"><div class="symbol">🂡</div><h2>Blackjack</h2><p>Try to get close to 21.</p><button class="btn" onclick="openGame('blackjack')">PLAY NOW</button></article>
-      <article class="game"><div class="symbol">♠</div><h2>High Card</h2><p>Beat the house's card.</p><button class="btn" onclick="openGame('highcard')">PLAY NOW</button></article>
-    </div>
-  </section>
-  <section id="rewardsTab" class="hidden">
-    <div class="panel"><h3>Daily Dynasty Reward</h3><p>Come back each day to collect a free 500 DC. This is a virtual game reward only.</p><button class="btn primary" id="claimBtn" onclick="claimReward()">CLAIM 500 DC</button><div class="result" id="rewardMsg"></div></div>
-  </section>
-  <section id="leaderboardTab" class="hidden">
-    <div class="panel"><h3>Leaderboard</h3><p class="muted">Local demo leaderboard — online rankings can be added when a secure backend is connected.</p><p>1. The Dynasty <b style="float:right;color:var(--gold2)">25,000 DC</b></p><p>2. XI Legend <b style="float:right;color:var(--gold2)">18,500 DC</b></p><p>3. Your account <b style="float:right;color:var(--gold2)" id="leaderBalance">10,000 DC</b></p></div>
-  </section>
-  <div class="section-title">The House Rules</div>
-  <div class="lower">
-    <div class="panel"><h3>Play for fun</h3><p>Every game uses Dynasty Chips, a fictional score used only inside this website.</p></div>
-    <div class="panel"><h3>No real money</h3><p>DC cannot be bought, sold, transferred for value, redeemed or withdrawn. No prizes or cash-outs.</p></div>
+<nav id="nav">
+  <button class="active" onclick="home()">Lobby</button>
+  <button onclick="openGame('roulette')">Roulette</button>
+  <button onclick="openGame('blackjack')">Blackjack</button>
+  <button onclick="openGame('slots')">Slots</button>
+</nav>
+<main>
+<section id="lobby">
+  <div class="hero">
+    <div class="eyebrow">WELCOME TO THE TABLE</div>
+    <h1>THE HOUSE<br>OF XI.</h1>
+    <p>Enter the world of XI Casino. Experience the games, test your luck and build your Dynasty.</p>
   </div>
+  <div class="eyebrow">YOUR DYNASTY</div>
+  <h2 class="section-title">Choose your game.</h2>
+  <div class="games">
+    <article class="game"><div class="game-art">🎡</div><div class="game-info"><h3>Roulette</h3><p>Red, black or green. Take your chance.</p><button class="red-btn" onclick="openGame('roulette')">PLAY NOW</button></div></article>
+    <article class="game"><div class="game-art">♠</div><div class="game-info"><h3>Blackjack</h3><p>Get closer to 21 than the dealer.</p><button class="red-btn" onclick="openGame('blackjack')">PLAY NOW</button></div></article>
+    <article class="game"><div class="game-art">🎰</div><div class="game-info"><h3>XI Slots</h3><p>Spin the reels and chase a combination.</p><button class="red-btn" onclick="openGame('slots')">PLAY NOW</button></div></article>
+  </div>
+</section>
+<section id="gameScreen" class="hidden">
+  <button class="back" onclick="home()">← Back to lobby</button>
+  <div id="gameContent"></div>
+</section>
 </main>
-
-<section id="roulette" class="game-view">
-  <div class="game-head"><h2>Roulette</h2><button class="btn" onclick="goHome()">← BACK</button></div>
-  <div class="tabletop redfelt"><div class="muted">VIRTUAL ROULETTE</div><div class="roulette-number" id="rouletteResult">—</div><div id="rouletteColour" class="muted">Choose a number or colour</div></div>
-  <div class="panel" style="margin-top:14px;text-align:center"><p>Choose a bet</p><div class="controls"><input id="rouletteBet" type="number" min="10" step="10" value="100" aria-label="Bet amount"><button class="btn" onclick="roulette('red')">RED · 2×</button><button class="btn" onclick="roulette('black')">BLACK · 2×</button><button class="btn" onclick="roulette('green')">GREEN · 14×</button></div><div class="result" id="rouletteMsg"></div></div>
-</section>
-
-<section id="slots" class="game-view">
-  <div class="game-head"><h2>Slots</h2><button class="btn" onclick="goHome()">← BACK</button></div>
-  <div class="tabletop redfelt"><div class="muted">DYNASTY SLOTS</div><div class="slots"><div class="reel" id="r1">🍒</div><div class="reel" id="r2">🍋</div><div class="reel" id="r3">🔔</div></div><div class="muted">Three matching symbols win 5×</div></div>
-  <div class="panel" style="margin-top:14px;text-align:center"><div class="controls"><input id="slotsBet" type="number" min="10" step="10" value="100" aria-label="Bet amount"><button class="btn primary" onclick="spinSlots()">SPIN</button></div><div class="result" id="slotsMsg"></div></div>
-</section>
-
-<section id="blackjack" class="game-view">
-  <div class="game-head"><h2>Blackjack</h2><button class="btn" onclick="goHome()">← BACK</button></div>
-  <div class="tabletop"><div class="muted">HOUSE</div><div class="cards" id="dealerCards"></div><div id="dealerScore" class="muted">—</div><hr style="border-color:#ffffff33"><div class="muted">YOU</div><div class="cards" id="playerCards"></div><div id="playerScore" class="muted">—</div></div>
-  <div class="panel" style="margin-top:14px;text-align:center"><div class="controls"><input id="bjBet" type="number" min="10" step="10" value="100" aria-label="Bet amount"><button class="btn primary" id="dealBtn" onclick="dealBJ()">DEAL</button><button class="btn" id="hitBtn" onclick="hitBJ()" disabled>HIT</button><button class="btn" id="standBtn" onclick="standBJ()" disabled>STAND</button></div><div class="result" id="bjMsg"></div></div>
-</section>
-
-<section id="highcard" class="game-view">
-  <div class="game-head"><h2>High Card</h2><button class="btn" onclick="goHome()">← BACK</button></div>
-  <div class="tabletop"><div class="muted">YOUR CARD VS THE HOUSE</div><div class="cards"><div class="playing-card" id="yourCard">?</div><div class="playing-card" id="houseCard">?</div></div><div class="muted">Higher card wins · Ace high</div></div>
-  <div class="panel" style="margin-top:14px;text-align:center"><div class="controls"><input id="highBet" type="number" min="10" step="10" value="100" aria-label="Bet amount"><button class="btn primary" onclick="playHigh()">DRAW CARDS</button></div><div class="result" id="highMsg"></div></div>
-</section>
-
-<footer class="foot">XI CASINO · AN XI BRAND · VIRTUAL CURRENCY ONLY</footer>
-<p class="notice">Demo version. Dynasty Chips have no monetary value and cannot be purchased, transferred, redeemed or withdrawn.</p>
-</div>
+<footer>XI CASINO · PLAY. WIN. REPEAT.<br><br>VIRTUAL CHIPS ONLY · NO REAL-MONEY GAMBLING · NO CASH VALUE</footer>
 <script>
-const START=10000; let chips=Number(localStorage.getItem('xi_dc')||START); let lastReward=localStorage.getItem('xi_reward')||''; let bj={player:[],dealer:[],active:false};
+let chips=1000;
+let current='';
+let deck=[];
+let player=[];
+let dealer=[];
+let bet=50;
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem('xi_dc',chips);$('balance').textContent=chips.toLocaleString();$('heroBalance').textContent=chips.toLocaleString();$('leaderBalance').textContent=chips.toLocaleString()+' DC';}
-function amount(id){const n=Math.floor(Number($(id).value));return Number.isFinite(n)&&n>=10?n:0}
-function take(n){if(!n||n>chips){return false}chips-=n;save();return true}
-function add(n){chips+=n;save()}
-function openGame(id){$('home').classList.add('hide');document.querySelectorAll('.game-view').forEach(x=>x.classList.remove('show'));$(id).classList.add('show');}
-function goHome(){document.querySelectorAll('.game-view').forEach(x=>x.classList.remove('show'));$('home').classList.remove('hide');}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['games','rewards','leaderboard'].forEach(t=>$(t+'Tab').classList.toggle('hidden',t!==b.dataset.tab));}));
-function claimReward(){const today=new Date().toISOString().slice(0,10);if(lastReward===today){$('rewardMsg').textContent='You have already claimed today’s reward.';return}lastReward=today;localStorage.setItem('xi_reward',today);add(500);$('rewardMsg').textContent='500 DC added to your balance. Enjoy the games!';$('claimBtn').disabled=true}
-function roulette(col){const bet=amount('rouletteBet');if(!take(bet)){$('rouletteMsg').textContent='Enter a valid bet within your balance.';return}const n=Math.floor(Math.random()*37),colour=n===0?'green':(n%2?'red':'black');$('rouletteResult').textContent=n;$('rouletteColour').textContent='Landed on '+colour.toUpperCase();if(colour===col){const win=bet*(col==='green'?14:2);add(win);$('rouletteMsg').textContent='You won '+win.toLocaleString()+' DC!'}else $('rouletteMsg').textContent='No win this time. Try another round.'}
-const symbols=['🍒','🍋','🔔','⭐','7️⃣'];
-function spinSlots(){const bet=amount('slotsBet');if(!take(bet)){$('slotsMsg').textContent='Enter a valid bet within your balance.';return}const a=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);['r1','r2','r3'].forEach((id,i)=>$(id).textContent=a[i]);if(a[0]===a[1]&&a[1]===a[2]){const win=bet*5;add(win);$('slotsMsg').textContent='JACKPOT! You won '+win.toLocaleString()+' DC!'}else if(a[0]===a[1]||a[1]===a[2]||a[0]===a[2]){const win=bet*2;add(win);$('slotsMsg').textContent='Two matching symbols — '+win.toLocaleString()+' DC back!'}else $('slotsMsg').textContent='No match. Better luck next spin.'}
-const deck=()=>{const suits=['♠','♥','♦','♣'],ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];return suits.flatMap(s=>ranks.map(r=>({r,s,v:r==='A'?11:['J','Q','K'].includes(r)?10:Number(r)}))).sort(()=>Math.random()-.5)};
-function score(hand){let v=hand.reduce((a,c)=>a+c.v,0),aces=hand.filter(c=>c.r==='A').length;while(v>21&&aces-- >0)v-=10;return v}
-function drawCard(hand){hand.push(deckCard.pop())}
-let deckCard=[];
-function renderHand(id,hand){$(id).innerHTML=hand.map(c=>`<div class="playing-card ${['♥','♦'].includes(c.s)?'red':''}">${c.r}${c.s}</div>`).join('')}
-function dealBJ(){const bet=amount('bjBet');if(!take(bet)){$('bjMsg').textContent='Enter a valid bet within your balance.';return}bj={player:[],dealer:[],active:true,bet};deckCard=deck();drawCard(bj.player);drawCard(bj.dealer);drawCard(bj.player);drawCard(bj.dealer);renderHand('playerCards',bj.player);renderHand('dealerCards',[bj.dealer[0],{r:'?',s:'',v:0}]);$('playerScore').textContent='Score: '+score(bj.player);$('dealerScore').textContent='One card hidden';$('dealBtn').disabled=true;$('hitBtn').disabled=false;$('standBtn').disabled=false;$('bjMsg').textContent='Hit or stand?';if(score(bj.player)===21)standBJ()}
-function finishBJ(){bj.active=false;renderHand('dealerCards',bj.dealer);const p=score(bj.player),d=score(bj.dealer);$('playerScore').textContent='Score: '+p;$('dealerScore').textContent='Score: '+d;$('dealBtn').disabled=false;$('hitBtn').disabled=true;$('standBtn').disabled=true;if(p>21){$('bjMsg').textContent='Bust. House wins.'}else if(d>21||p>d){add(bj.bet*2);$('bjMsg').textContent='You win '+(bj.bet*2)+' DC!'}else if(p===d){add(bj.bet);$('bjMsg').textContent='Push — your bet returned.'}else $('bjMsg').textContent='House wins this hand.'}
-function hitBJ(){if(!bj.active)return;drawCard(bj.player);renderHand('playerCards',bj.player);$('playerScore').textContent='Score: '+score(bj.player);if(score(bj.player)>=21)finishBJ()}
-function standBJ(){if(!bj.active)return;while(score(bj.dealer)<17)drawCard(bj.dealer);finishBJ()}
-function playHigh(){const bet=amount('highBet');if(!take(bet)){$('highMsg').textContent='Enter a valid bet within your balance.';return}const vals=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];const a=Math.floor(Math.random()*13),b=Math.floor(Math.random()*13);$('yourCard').textContent=vals[a];$('houseCard').textContent=vals[b];$('yourCard').className='playing-card';$('houseCard').className='playing-card';if(a>b){add(bet*2);$('highMsg').textContent='You beat the house — won '+(bet*2)+' DC!'}else if(a===b){add(bet);$('highMsg').textContent='Draw — your bet is returned.'}else $('highMsg').textContent='The house wins this round.'}
-save();if(lastReward===new Date().toISOString().slice(0,10)){$('claimBtn').disabled=true;$('rewardMsg').textContent='You have already claimed today’s reward.'}
+function update(){ $('balance').textContent=chips.toLocaleString(); }
+function changeBet(){bet=Math.max(10,Math.min(500,Number($('bet').value)||50));}
+function stake(){changeBet();if(chips<bet){alert('Not enough Dynasty Chips.');return false;}chips-=bet;update();return true;}
+function reward(n){chips+=n;update();}
+function home(){
+$('lobby').classList.remove('hidden');$('gameScreen').classList.add('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.querySelector('nav button').classList.add('active');
+}
+function openGame(name){
+current=name;$('lobby').classList.add('hidden');$('gameScreen').classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+const idx={roulette:1,blackjack:2,slots:3}[name];
+document.querySelectorAll('nav button')[idx].classList.add('active');
+if(name==='roulette')roulettePage();
+if(name==='slots')slotsPage();
+if(name==='blackjack')blackjackPage();
+}
+function betInput(){return '<label>BET (DYNASTY CHIPS)</label><input id="bet" type="number" min="10" max="500" step="10" value="50">';}
+function roulettePage(){
+$('gameContent').innerHTML=`<div class="game-page"><div class="eyebrow">XI TABLE GAMES</div><h2>Roulette</h2><p>Choose a colour. The wheel decides your fate.</p>${betInput()}<label>YOUR PICK</label><select id="pick"><option value="red">Red · Pays 2x</option><option value="black">Black · Pays 2x</option><option value="green">Green · Pays 14x</option></select><div class="play-area"><div class="result" id="wheel">🎡</div><div id="rouletteResult">Place your bet.</div></div><button class="gold-btn" onclick="spin()">SPIN THE WHEEL</button><div class="message" id="msg"></div></div>`;
+}
+function spin(){
+if(!stake())return;
+const nums=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36];
+const n=nums[Math.floor(Math.random()*37)];
+const red=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+const colour=n===0?'green':red.includes(n)?'red':'black';
+$('wheel').textContent=n;
+const won=colour===$('pick').value;
+if(won)reward(bet*(colour==='green'?14:2));
+$('rouletteResult').textContent=`${n} · ${colour.toUpperCase()}`;
+$('msg').textContent=won?'YOU WON! Your chips have been credited.':'No luck this time. Try again.';
+}
+function slotsPage(){
+$('gameContent').innerHTML=`<div class="game-page"><div class="eyebrow">XI ORIGINALS</div><h2>XI Slots</h2><p>Three matching symbols win. Three diamonds pay 10x.</p>${betInput()}<div class="play-area"><div class="result" id="reels">🎰 🎰 🎰</div><div id="slotResult">Ready to spin?</div></div><button class="gold-btn" onclick="spinSlots()">SPIN REELS</button><div class="message" id="msg"></div></div>`;
+}
+function spinSlots(){
+if(!stake())return;
+const symbols=['🍒','🍋','🔔','7️⃣','💎'];
+const r=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);
+$('reels').textContent=r.join(' ');
+let multiplier=0;
+if(r.every(x=>x===r[0]))multiplier=r[0]==='💎'?10:5;
+else if(r[0]===r[1]||r[1]===r[2]||r[0]===r[2])multiplier=2;
+if(multiplier)reward(bet*multiplier);
+$('slotResult').textContent=multiplier?`WIN! ${multiplier}x payout`:'No match. Spin again.';
+$('msg').textContent=multiplier?'Your chips have been credited.':'Better luck next time.';
+}
+function shuffle(){deck=[];for(let s of ['♠','♥','♦','♣'])for(let n=1;n<=13;n++)deck.push({n,s});deck.sort(()=>Math.random()-.5);}
+function draw(){return deck.pop();}
+function value(hand){return hand.reduce((a,c)=>a+(c.n===1?11:c.n>10?10:c.n),0)-hand.filter(c=>c.n===1).reduce((a)=>a,0);}
+function score(hand){let total=hand.reduce((a,c)=>a+(c.n===1?11:c.n>10?10:c.n),0);let aces=hand.filter(c=>c.n===1).length;while(total>21&&aces){total-=10;aces--;}return total;}
+function handText(h){return h.map(c=>(c.n===1?'A':c.n>10?['','','','','','','','','','','J','Q','K'][c.n]:c.n)+c.s).join('  ');}
+function blackjackPage(){
+$('gameContent').innerHTML=`<div class="game-page"><div class="eyebrow">XI TABLE GAMES</div><h2>Blackjack</h2><p>Beat the dealer without going over 21.</p>${betInput()}<div class="play-area"><p>DEALER</p><div class="result" id="dealerCards">—</div><p id="dealerScore"></p><hr style="border-color:#382126;margin:18px"><p>YOU</p><div class="result" id="playerCards">—</div><p id="playerScore"></p><div id="bjResult" class="message">Place your bet to begin.</div></div><div class="controls"><button class="gold-btn" onclick="deal()">DEAL</button><button class="red-btn" onclick="hit()">HIT</button><button class="red-btn" onclick="stand()">STAND</button></div></div>`;
+}
+function renderBJ(showDealer=false){
+$('dealerCards').textContent=showDealer?handText(dealer):handText(dealer.slice(0,1))+'  🂠';
+$('playerCards').textContent=handText(player);
+$('dealerScore').textContent=showDealer?'Score: '+score(dealer):'';
+$('playerScore').textContent='Score: '+score(player);
+}
+let playing=false;
+function deal(){
+if(playing){$('bjResult').textContent='Finish the current hand first.';return;}
+if(!stake())return;
+shuffle();player=[draw(),draw()];dealer=[draw(),draw()];playing=true;renderBJ();
+if(score(player)===21)stand();
+}
+function hit(){
+if(!playing)return;
+player.push(draw());renderBJ();
+if(score(player)>21){playing=false;renderBJ(true);$('bjResult').textContent='Bust! You lost your bet.';}
+}
+function stand(){
+if(!playing)return;
+while(score(dealer)<17)dealer.push(draw());
+playing=false;renderBJ(true);
+const p=score(player),d=score(dealer);
+if(p>21){$('bjResult').textContent='Bust!';}
+else if(d>21||p>d){reward(bet*2);$('bjResult').textContent='YOU WIN!';}
+else if(p===d){reward(bet);$('bjResult').textContent='PUSH — bet returned.';}
+else $('bjResult').textContent='Dealer wins. Better luck next hand.';
+}
+update();
 </script>
 </body>
 </html>
