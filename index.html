@@ -124,7 +124,7 @@ footer{margin-top:45px;padding:23px 12px;text-align:center;border-top:1px solid 
 /* ROULETTE TABLE AND NUMBERED WHEEL */
 .roulette-table{max-width:650px;margin:12px auto 20px;padding:20px 14px 24px;border:5px solid #b78c42;border-radius:24px;background:radial-gradient(ellipse at center,#126444,#063b2c 70%,#04251e);box-shadow:inset 0 0 35px #0009,0 0 25px #e9bd6530}
 .table-title{font-family:"Space Grotesk",sans-serif;color:#ffe5a0;font-size:13px;font-weight:900;letter-spacing:4px;margin-bottom:12px}
-.roulette-wrap{width:min(340px,78vw);margin:20px auto 25px;position:relative;aspect-ratio:1}
+.roulette-wrap{width:min(340px,78vw);margin:20px auto 25px;position:relative;aspect-ratio:1;container-type:inline-size}
 .roulette-wheel{width:100%;height:100%;border-radius:50%;position:relative;border:9px ridge #d9b45e;background:radial-gradient(circle,#b98a38 0 15%,#382314 16% 20%,#d6ad5a 21% 23%,#17120f 24% 100%);box-shadow:0 0 0 5px #35201b,0 0 25px #e9bd6544,inset 0 0 20px #000;transition:transform 5.5s cubic-bezier(.12,.72,.08,1);overflow:hidden}
 .roulette-wheel:before{content:"";position:absolute;inset:5%;border:3px solid #d9b45e;border-radius:50%;box-shadow:inset 0 0 0 4px #281d13;pointer-events:none}
 .roulette-wheel:after{content:"";position:absolute;width:24%;height:24%;left:38%;top:38%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0ae,#d4a33e 45%,#634214 75%);border:5px ridge #f5d98d;box-shadow:0 0 15px #000;z-index:3}
@@ -133,6 +133,31 @@ footer{margin-top:45px;padding:23px 12px;text-align:center;border-top:1px solid 
 .roulette-number.red span{background:#b51b35}
 .roulette-number.black span{background:#101015}
 .roulette-number.green span{background:#087c43}
+/* VISIBLE ROULETTE BALL */
+.roulette-ball{
+position:absolute;
+z-index:8;
+width:15px;
+height:15px;
+top:50%;
+left:50%;
+border-radius:50%;
+background:radial-gradient(circle at 28% 23%,#fff 0%,#fff 20%,#ddd 48%,#888 78%,#444 100%);
+border:1px solid white;
+box-shadow:0 0 8px white,0 0 17px white,0 0 25px #e9bd65;
+opacity:0;
+pointer-events:none;
+}
+
+.roulette-wrap.spinning .roulette-ball{
+opacity:1;
+animation:ballOrbit .8s linear infinite;
+}
+
+@keyframes ballOrbit{
+from{transform:translate(-50%,-50%) rotate(0deg) translateY(-43cqw)}
+to{transform:translate(-50%,-50%) rotate(360deg) translateY(-43cqw)}
+}
 .reel-symbol{
   display:block;
   width:88%;
