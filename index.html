@@ -506,7 +506,19 @@ function renderCraps(){content.innerHTML=`${betControl()}<div class="cards" id="
 function rollCraps(){if(busy)return;const bet=betValue();if(!takeBet(bet))return;const a=1+Math.floor(Math.random()*6),b=1+Math.floor(Math.random()*6),sum=a+b;document.getElementById("diceDisplay").innerHTML=`<div class="playing-card">${a}</div><div class="playing-card">${b}</div>`;const choice=document.getElementById("crapsChoice").value,won=choice==="seven"?sum===7:choice==="even"?sum%2===0:sum%2===1;if(won){pay(bet*2);message("ROLLED "+sum+" · WIN "+bet*2+" CHIPS")}else message("ROLLED "+sum+" · NO WIN")}
 
 /* LUCKY WHEEL */
-function renderWheel(){content.innerHTML=`${betControl()}<div class="lucky-wrap"><div class="lucky-pointer"></div><div class="lucky-wheel" id="luckyWheel"></div></div><button class="action" id="luckySpinButton" onclick="spinLuckyWheel()">SPIN THE WHEEL</button><div class="result" id="result">GOOD LUCK</div><p class="note">The fixed pointer at the top indicates the selected segment.</p>`}
+function renderWheel(){
+const labels=[0,2,0,3,5,0,2,10,0,1];
+content.innerHTML=`${betControl()}
+<div class="lucky-wrap">
+<div class="lucky-pointer"></div>
+<div class="lucky-wheel" id="luckyWheel">
+${labels.map((value,i)=>`<span class="lucky-label" style="--angle:${i*36+18}deg">X${value}</span>`).join("")}
+</div>
+</div>
+<button class="action" id="luckySpinButton" onclick="spinLuckyWheel()">SPIN THE WHEEL</button>
+<div class="result" id="result">GOOD LUCK</div>
+<p class="note">The fixed pointer at the top indicates the selected segment.</p>`;
+}
 function spinLuckyWheel(){if(busy)return;const bet=betValue();if(!takeBet(bet))return;busy=true;const wheel=document.getElementById("luckyWheel"),btn=document.getElementById("luckySpinButton"),segments=[0,2,0,3,5,0,2,10,0,1],index=Math.floor(Math.random()*segments.length),mult=segments[index];btn.disabled=true;luckyTurn+=360*7+(360/segments.length)*(index+.5);wheel.style.transform=`rotate(${luckyTurn}deg)`;setTimeout(()=>{if(mult>0){const winnings=bet*mult;pay(winnings);message("YOU LANDED ON X"+mult+" · "+winnings+" CHIPS")}else message("NO WIN THIS SPIN");busy=false;btn.disabled=false},5300)}
 
 updateBalance();
