@@ -196,7 +196,38 @@ to{transform:translate(-50%,-50%) rotate(360deg) translateY(-43cqw)}
 /* LUCKY WHEEL */
 .lucky-wrap{width:min(340px,82vw);margin:28px auto;position:relative}
 .lucky-wheel{width:100%;aspect-ratio:1;border-radius:50%;border:9px ridge #e9bd65;background:conic-gradient(#a43cff 0deg 36deg,#ff304f 36deg 72deg,#00bfe9 72deg 108deg,#e9bd65 108deg 144deg,#ff36b7 144deg 180deg,#a43cff 180deg 216deg,#ff304f 216deg 252deg,#00bfe9 252deg 288deg,#e9bd65 288deg 324deg,#ff36b7 324deg 360deg);box-shadow:0 0 25px #a43cff55,inset 0 0 25px #0008;transition:transform 5s cubic-bezier(.12,.72,.08,1);position:relative}
-.lucky-wheel:after{content:"XI";position:absolute;left:39%;top:39%;width:22%;height:22%;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fff0b8,#c08b35);border:4px ridge #fff0b8;color:#251426;font-family:"Space Grotesk",sans-serif;font-weight:900;font-size:22px}
+.lucky-wheel:after{
+content:"XI";
+position:absolute;
+left:39%;
+top:39%;
+width:22%;
+height:22%;
+display:grid;
+place-items:center;
+border-radius:50%;
+background:radial-gradient(circle,#fff0b8,#c08b35);
+border:4px ridge #fff0b8;
+color:#251426;
+font-family:"Space Grotesk",sans-serif;
+font-weight:900;
+font-size:22px;
+z-index:3;
+}
+
+.lucky-label{
+position:absolute;
+top:50%;
+left:50%;
+z-index:2;
+color:white;
+font-family:"Space Grotesk",sans-serif;
+font-size:clamp(12px,3.5vw,17px);
+font-weight:900;
+text-shadow:0 2px 4px #000,0 0 7px #000;
+white-space:nowrap;
+transform:rotate(var(--angle)) translateY(-108px) rotate(calc(var(--angle) * -1)) translate(-50%,-50%);
+}
 .lucky-pointer{position:absolute;z-index:5;top:-20px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:32px solid #fff;filter:drop-shadow(0 3px 4px #000)}
 
 /* CARDS */
