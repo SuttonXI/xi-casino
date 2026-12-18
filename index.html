@@ -409,7 +409,11 @@ function renderSlots(){
 content.innerHTML=`${betControl()}<div class="machine">
 <div class="machine-lights">${"<i></i>".repeat(11)}</div>
 <div class="machine-top">★ LUCKY SEVENS ★</div>
-<div class="reel-window"><div class="reel" id="reel0"><span class="seven">7</span></div><div class="reel" id="reel1"><span class="seven">7</span></div><div class="reel" id="reel2"><span class="seven">7</span></div></div>
+<div class="reel-window">
+<div class="reel" id="reel0">${fruitSymbols[0]}</div>
+<div class="reel" id="reel1">${fruitSymbols[0]}</div>
+<div class="reel" id="reel2">${fruitSymbols[0]}</div>
+</div>
 <div class="machine-lights">${"<i></i>".repeat(11)}</div>
 <div class="machine-bottom"><span class="machine-label">THREE REELS · ONE SPIN</span><button class="action" id="slotSpinButton" onclick="spinSlots()">SPIN</button></div>
 <div class="slot-win-overlay" id="slotWinOverlay"><div class="slot-win-box" id="slotWinBox"><div class="slot-win-title" id="slotWinTitle">YOU WIN!</div><div class="slot-win-subtitle" id="slotWinSubtitle">LUCKY SEVENS!</div><div class="slot-win-amount" id="slotWinAmount">CHIPS</div></div></div>
