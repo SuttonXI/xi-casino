@@ -391,7 +391,7 @@ const title=document.getElementById("gameTitle");
 let currentGame="",busy=false,rouletteTurn=0,luckyTurn=0,rouletteChoice="red";
 let blackjack={player:[],dealer:[],bet:0,active:false};
 function updateBalance(){balanceEl.textContent=balance.toLocaleString("en-GB");localStorage.setItem("xi_casino_chips",String(balance))}
-function betValue(){const el=document.getElementById("bet");return Math.max(1,Math.min(10000,Math.floor(Number(el?.value)||100)))}
+function betValue(){const el=document.getElementById("bet");return Math.max(1,Math.min(balance,Math.floor(Number(el?.value)||100)))}
 function takeBet(amount){if(amount>balance){message("Not enough chips for that stake.");return false}balance-=amount;updateBalance();return true}
 function pay(amount){balance+=amount;updateBalance()}
 function message(text){const el=document.getElementById("result");if(el)el.textContent=text}
